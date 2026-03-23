@@ -39,14 +39,15 @@
 
     <!-- ====== HERO SECTION ====== -->
     <section class="hero" id="home">
-        <div class="hero-container">
-            <div class="hero-content">
+    <div class="hero-container">
+        <div class="hero-grid">
+            <div class="hero-content" data-aos="fade-right">
                 <div class="hero-greeting">
                     <span class="line"></span>
                     <span class="greeting-text">Hi, my name is</span>
                 </div>
                 <h1 class="hero-name">Aditya Iza<br>Nurrahman.</h1>
-                <h2 class="hero-tagline">I build things for web & mobile.</h2>
+                <h2 class="hero-tagline">I build things for web &amp; mobile.</h2>
                 <p class="hero-description">
                     I'm a fullstack developer specializing in building exceptional web and mobile 
                     experiences. Currently, I am focusing on bridging the gap between cross-platform 
@@ -56,36 +57,44 @@
                     <span class="cta-text">Check what I've done</span>
                 </a>
             </div>
-            <div class="hero-scroll">
-                <span class="scroll-text">SCROLL</span>
-                <div class="scroll-line"></div>
-            </div>
         </div>
-        <div class="hero-bg-glow"></div>
-    </section>
+        <div class="hero-scroll">
+            <span class="scroll-text">SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </div>
+    <div class="hero-bg-glow"></div>
+</section>
 
     <!-- ====== ABOUT SECTION ====== -->
     <section class="about" id="about">
         <div class="section-container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2 class="section-title">About Me <span class="title-line"></span></h2>
-                    <p>I'm a fresh graduate Information Systems student at Universitas Pamulang with a strong passion for fullstack development. My journey began at Bangkit Academy 2024, where I honed my skills in Android development using Kotlin, and has since expanded into building robust web applications using Next.js.</p>
-                    <p>Lately, I’ve been diving deep into Flutter for cross-platform mobile apps while simultaneously crafting responsive web experiences that focus on performance and clean design. I enjoy working on real-world projects that solve complex problems across both ecosystems.</p>
-                    <p>I’m proficient with REST APIs, Git, MVVM/MVC architectures, and technologies like Firebase, GetX, and Prisma. Whether it's implementing face recognition in mobile apps or building scalable management systems for the web, I thrive on the challenge of learning and adapting to new technologies.</p>
-                    <p>I thrive in collaborative environments and am always looking for opportunities to contribute, improve, and build meaningful digital products that make an impact.</p>
-                    <p>GitHub: <a href="https://github.com/AdityaIza" target="_blank" class="highlight">github.com/AdityaIza</a></p>
-                </div>
-                <div class="about-image" data-aos="fade-left">
-                    <div class="image-wrapper">
-                        <img src="profile.jpeg" alt="Aditya Iza Nurrahman" class="profile-img">
-                        <div class="image-border"></div>
-                    </div>
-                    <div class="experience-badge">
+            <h2 class="section-title-center">About Me</h2>
+            <div class="portfolio-underline"></div>
+            
+            <div class="about-editorial">
+                <div class="about-image-wrapper" data-aos="fade-right">
+                    <div class="organic-blob"></div>
+                    <img src="profile.jpeg" alt="Aditya Iza Nurrahman" class="profile-img-organic">
+                    <div class="experience-badge float-badge">
                         <div class="badge-icon"><i class="fas fa-code"></i></div>
                         <div class="badge-text">
                             <span class="badge-label">Experience</span>
                             <span class="badge-title">Fullstack Dev</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-glass-card" data-aos="fade-left" data-aos-delay="100">
+                    <div class="glass-content">
+                        <p class="lead-text">I'm a fresh graduate Information Systems student at Universitas Pamulang with a strong passion for fullstack development.</p>
+                        <p>My journey began at Bangkit Academy 2024, where I honed my skills in Android development using Kotlin, and has since expanded into building robust web applications using Next.js.</p>
+                        <p>Lately, I've been diving deep into Flutter for cross-platform mobile apps while simultaneously crafting responsive web experiences that focus on performance and clean design. I enjoy working on real-world projects that solve complex problems across both ecosystems.</p>
+                        <p>I'm proficient with REST APIs, Git, MVVM/MVC architectures, and technologies like Firebase, GetX, and Prisma. Whether it's implementing face recognition in mobile apps or building scalable management systems for the web, I thrive on the challenge of learning and adapting to new technologies.</p>
+                        <div class="github-link-wrapper">
+                            <a href="https://github.com/AdityaIza" target="_blank" class="github-btn">
+                                <i class="fab fa-github"></i> github.com/AdityaIza
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -250,7 +259,8 @@
 
     <!-- ====== EXPERIENCE SECTION ====== -->
     <section class="experience" id="experience">
-        <div class="section-container">
+        <div class="section-container relative">
+            
             <div class="experience-header">
                 <span class="section-label">MY JOURNEY</span>
                 <h2 class="section-title-center">Experience & Works</h2>
@@ -260,104 +270,113 @@
                     <span class="dot teal"></span>
                 </div>
             </div>
-            <div class="timeline">
-                <div class="timeline-line"></div>
+            
+            <div class="journey-timeline">
+                
+                <!-- The Unique Snaking Journey Path -->
+                <svg class="journey-curved-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <!-- Smooth S-Curve that weaves back and forth across the 50% centerline -->
+                    <path d="M 50,-5 
+                             C 70,15 70,25 50,35 
+                             C 30,45 30,55 50,65 
+                             C 70,75 70,85 50,105" 
+                          fill="none" stroke="url(#journeyGradient)" stroke-width="4" 
+                          stroke-dasharray="10 10" vector-effect="non-scaling-stroke" class="animated-path" />
+                    <defs>
+                        <linearGradient id="journeyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent-orange)" />
+                            <stop offset="50%" stop-color="var(--accent-teal)" />
+                            <stop offset="100%" stop-color="var(--accent-orange)" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                
                 <!-- Experience 1 -->
-                <div class="timeline-item left" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-card">
-                            <div class="card-header">
-                                <div class="company-icon">
-                                    <i class="fas fa-train"></i>
+                <div class="journey-step left" data-aos="fade-right">
+                    <div class="journey-dot"></div>
+                    <div class="bento-item bento-glass journey-card">
+                        <div class="bento-header">
+                            <div class="company-icon">
+                                <i class="fas fa-train"></i>
+                            </div>
+                            <div class="bento-title-group">
+                                <h3 class="bento-title">Assist HPIT in Internal Dev</h3>
+                                <div class="bento-subtitle">
+                                    <span class="company-name">PT Kereta Cepat Indonesia China</span>
+                                    <span class="card-divider">&bull;</span>
+                                    <span class="card-type">Internship</span>
                                 </div>
-                                <div class="card-date">Dec 2025 - Present</div>
                             </div>
-                            <h3 class="card-title">Assist HPIT in Internal Development</h3>
-                            <div class="card-company">
-                                <span class="company-name">PT Kereta Cepat Indonesia China</span>
-                                <span class="card-divider">|</span>
-                                <span class="card-type">Internship</span>
-                            </div>
-                            <ul class="card-details">
-                                <li>Develop and enhance internal application UI/UX using modern web frameworks including <b>Next.js, React, Vue, and Nuxt</b>, integrated with Tailwind CSS.</li>
+                            <div class="bento-date">Dec 2025 - Present</div>
+                        </div>
+                        <div class="bento-body">
+                            <ul class="bento-details">
+                                <li>Develop and enhance internal application UI/UX using modern web frameworks including <b>Next.js, React, Vue, and Nuxt</b>.</li>
                                 <li>Build and maintain cross-platform mobile applications for Android and iOS using <b>Flutter, React Native, and Kotlin</b>.</li>
                                 <li>Manage complex application logic and integrate APIs with robust back-end services utilizing <b>Node.js, Bun, and Elysia</b>.</li>
-                                <li>Implement security and infrastructure solutions leveraging <b>Cloudflare, Firebase, and reCAPTCHA</b> for high-performance systems.</li>
-                                <li>Collaborate with cross-functional business stakeholders (Finance, Marketing, Sales, HR, and Customer Care) to translate requirements into technical solutions.</li>
-                                <li>Ensure clean-code practices and follow Git-based workflows across Backend, UI/UX, and DevOps teams.</li>
+                                <li>Implement security solutions leveraging <b>Cloudflare, Firebase, and reCAPTCHA</b>.</li>
                             </ul>
-                            <div class="card-tech">
-                                <span>Next.js</span>
-                                <span>Elysia JS</span>
-                                <span>Bun</span>
-                                <span>PostgreSQL</span>
-                            </div>
+                        </div>
+                        <div class="bento-footer tech-pills">
+                            <span>Next.js</span><span>Elysia JS</span><span>Bun</span><span>PostgreSQL</span>
                         </div>
                     </div>
                 </div>
+
                 <!-- Experience 2 -->
-                <div class="timeline-item right" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-card">
-                            <div class="card-header">
-                                <div class="company-icon bangkit">
-                                    <i class="fas fa-graduation-cap"></i>
+                <div class="journey-step right" data-aos="fade-left">
+                    <div class="journey-dot"></div>
+                    <div class="bento-item bento-glass journey-card">
+                        <div class="bento-header">
+                            <div class="company-icon bangkit">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="bento-title-group">
+                                <h3 class="bento-title">Bangkit Academy 2024</h3>
+                                <div class="bento-subtitle">
+                                    <span class="company-name">Google, GoTo, Traveloka</span>
+                                    <span class="card-divider">&bull;</span>
+                                    <span class="card-type">Scholarship Program</span>
                                 </div>
-                                <div class="card-date">Feb 2024 - Jun 2024</div>
                             </div>
-                            <h3 class="card-title">Bangkit Academy 2024 Graduate</h3>
-                            <div class="card-company">
-                                <span class="company-name">Google, GoTo, Traveloka</span>
-                                <span class="card-divider">|</span>
-                                <span class="card-type">Scholarship Program</span>
-                            </div>
-                            <ul class="card-details">
-                                <li>Selected as one of the 4,650 participants who qualified for the program from a total of 55,000 applicants.</li>
-                                <li>Learn about how to create android applications by joining the android development learning path for 6 months.</li>
-                                <li>Collaborating with the team on a capstone project to create an application that combines mobile development, cloud computing, and machine learning.</li>
-                            </ul>
-                            <div class="card-tech">
-                                <span>Kotlin</span>
-                                <span>Firebase</span>
-                                <span>Android Studio</span>
-                            </div>
+                            <div class="bento-date">Feb '24 - Jun '24</div>
+                        </div>
+                        <div class="bento-body">
+                            <p class="bento-paragraph">Selected as one of the 4,650 participants from 55,000 applicants. Mastered Android development (Kotlin) and collaborated on a capstone project integrating mobile, cloud computing, and machine learning.</p>
+                        </div>
+                        <div class="bento-footer tech-pills">
+                            <span>Kotlin</span><span>Firebase</span>
                         </div>
                     </div>
                 </div>
+
                 <!-- Experience 3 -->
-                <div class="timeline-item left" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-card">
-                            <div class="card-header">
-                                <div class="company-icon kaci">
-                                    <i class="fas fa-bullhorn"></i>
+                <div class="journey-step left" data-aos="fade-right">
+                    <div class="journey-dot"></div>
+                    <div class="bento-item bento-glass journey-card">
+                        <div class="bento-header">
+                            <div class="company-icon kaci">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="bento-title-group">
+                                <h3 class="bento-title">Mobile Developer (KAM)</h3>
+                                <div class="bento-subtitle">
+                                    <span class="company-name">Student Activity Credit System</span>
+                                    <span class="card-divider">&bull;</span>
+                                    <span class="card-type">Cross-Degree Collaboration</span>
                                 </div>
-                                <div class="card-date">2024 - 2025</div>
                             </div>
-                            <h3 class="card-title">Mobile Developer (Kredit Aktivitas Mahasiswa)</h3>
-                            <div class="card-company">
-                                <span class="company-name">Student Activity Credit System</span>
-                                <span class="card-divider">|</span>
-                                <span class="card-type">Cross-Degree Collaboration (S1 & S2 Informatics × S1 IS)</span>
-                            </div>
-                            <ul class="card-details">
-                                <li>Developed a mobile-based reporting system for student violations (e.g., smoking) using <b>Flutter</b>.</li>
-                                <li>Designed comprehensive application workflows and built highly responsive user interfaces.</li>
-                                <li>Integrated RESTful APIs and implemented <b>Machine Learning</b> features to support behavioral tracking and centralized reporting.</li>
-                                <li>Developed under the formal supervision of the <b>Head of Departments</b> (Kaprodi) for S1 Information Systems and S2 Informatics.</li>
-                                <li>The project holds a formal valuation exceeding <b>100 Million IDR</b>, reflecting its significant institutional impact.</li>
-                            </ul>
-                            <div class="card-tech">
-                                <span>Flutter</span>
-                                <span>REST API</span>
-                                <span>Machine Learning</span>
-                            </div>
+                            <div class="bento-date">2024 - 2025</div>
+                        </div>
+                        <div class="bento-body">
+                            <p class="bento-paragraph">Developed a mobile reporting system for student violations using <b>Flutter</b> and <b>Machine Learning</b>. The project holds a formal valuation exceeding <b>100 Million IDR</b>.</p>
+                        </div>
+                        <div class="bento-footer tech-pills">
+                            <span>Flutter</span><span>REST API</span><span>ML</span>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -414,120 +433,113 @@
         <div class="section-container">
             <h2 class="section-title-center">Some Things I've Built</h2>
             <div class="portfolio-underline"></div>
+            <p class="section-subtitle">Featured projects from professional work and personal exploration.</p>
             <div class="portfolio-grid">
                 <!-- Project 1: Kredit Aktivitas Mahasiswa -->
                 <div class="project-card" data-aos="fade-up">
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
+                    <div class="project-card-header">
+                        <div class="project-icon-wrap teal">
                             <i class="fas fa-bullhorn"></i>
-                            <span>KAM Project</span>
                         </div>
-                        <div class="project-overlay">
-                            <div class="project-private-label">
-                                <i class="fas fa-lock"></i>
-                                <span>Private Repository</span>
-                            </div>
+                        <div class="project-links">
+                            <span class="project-nda-badge"><i class="fas fa-lock"></i> NDA</span>
                         </div>
-                        <div class="project-blob blob-teal"></div>
                     </div>
                     <h3 class="project-title">Kredit Aktivitas Mahasiswa</h3>
                     <p class="project-desc">A joint campus project supervised by department heads, with a valuation exceeding <b>100M+ IDR</b>. Features <b>Machine Learning</b> behavioral tracking.</p>
-                    <div class="project-tags">
-                        <span>Flutter</span>
-                    </div>
-                    <div class="project-private-info">
-                        <i class="fas fa-eye-slash"></i>
-                        <span>Under NDA / Private Access Only</span>
+                    <div class="project-card-footer">
+                        <div class="project-tags">
+                            <span>Flutter</span>
+                            <span>ML</span>
+                            <span>REST API</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Project 2: Pangan Kita -->
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-users"></i>
-                            <span>PanganKita</span>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card-header">
+                        <div class="project-icon-wrap orange">
+                            <i class="fas fa-seedling"></i>
                         </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/pangan-kita" target="_blank" class="project-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <div class="project-links">
+                            <a href="https://github.com/pangan-kita" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://github.com/pangan-kita" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="project-blob blob-orange"></div>
                     </div>
                     <h3 class="project-title">Pangan Kita</h3>
-                    <p class="project-desc">A platform empowering farmers by enabling direct consumer sales. Features streamlined supply chain processes to eliminate middlemen and enhance price transparency.</p>
-                    <div class="project-tags">
-                        <span>Android (Kotlin)</span>
-                        <span>ML</span>
-                        <span>Supply Chain</span>
+                    <p class="project-desc">A platform empowering farmers by enabling direct consumer sales. Streamlines supply chain processes to eliminate middlemen and enhance price transparency.</p>
+                    <div class="project-card-footer">
+                        <div class="project-tags">
+                            <span>Android</span>
+                            <span>Kotlin</span>
+                            <span>ML</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Project 3: Frequent Whoosher Pass (KCIC) -->
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card-header">
+                        <div class="project-icon-wrap teal">
                             <i class="fas fa-train"></i>
-                            <span>Whoosher Pass</span>
                         </div>
-                        <div class="project-overlay">
-                            <div class="project-private-label">
-                                <i class="fas fa-lock"></i>
-                                <span>Private Repository</span>
-                            </div>
+                        <div class="project-links">
+                            <span class="project-nda-badge"><i class="fas fa-lock"></i> NDA</span>
                         </div>
-                        <div class="project-blob blob-orange"></div>
                     </div>
                     <h3 class="project-title">Frequent Whoosher Pass</h3>
                     <p class="project-desc">Specialized enterprise ticketing system for Whoosh High-Speed Rail, automating complex business workflows across Finance, Sales, HR, and Customer Care.</p>
-                    <div class="project-tags">
-                        <span>Next.js</span>
-                    </div>
-                    <div class="project-private-info">
-                        <i class="fas fa-eye-slash"></i>
-                        <span>Under NDA / Internal Corporate Use</span>
+                    <div class="project-card-footer">
+                        <div class="project-tags">
+                            <span>Next.js</span>
+                            <span>Prisma</span>
+                            <span>PostgreSQL</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Project 4: GitHub User App -->
                 <div class="project-card" data-aos="fade-up">
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
+                    <div class="project-card-header">
+                        <div class="project-icon-wrap orange">
                             <i class="fab fa-github"></i>
-                            <span>GitHub User App</span>
                         </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/AdityaIza/bangkit-bfaa" target="_blank" class="project-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <div class="project-links">
+                            <a href="https://github.com/AdityaIza/bangkit-bfaa" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://github.com/AdityaIza/bangkit-bfaa" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="project-blob blob-teal"></div>
                     </div>
                     <h3 class="project-title">GitHub User Explorer</h3>
-                    <p class="project-desc">A feature-rich Android app for searching and exploring GitHub users. Built with <b>Kotlin</b> and utilizing the GitHub REST API.</p>
-                    <div class="project-tags">
-                        <span>Android</span>
-                        <span>Kotlin</span>
-                        <span>GitHub API</span>
-                        <span>Retrofit</span>
+                    <p class="project-desc">A feature-rich Android app for searching and exploring GitHub users. Built with <b>Kotlin</b> and utilizing the GitHub REST API with favorites feature.</p>
+                    <div class="project-card-footer">
+                        <div class="project-tags">
+                            <span>Android</span>
+                            <span>Kotlin</span>
+                            <span>Retrofit</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Project 5: Dota 2 Wiki App -->
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-image">
-                        <div class="project-image-placeholder">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card-header">
+                        <div class="project-icon-wrap teal">
                             <i class="fas fa-gamepad"></i>
-                            <span>Dota 2 Wiki</span>
                         </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/AdityaIza/bangkit-bmaaup" target="_blank" class="project-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <div class="project-links">
+                            <a href="https://github.com/AdityaIza/bangkit-bmaaup" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://github.com/AdityaIza/bangkit-bmaaup" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
                         </div>
-                        <div class="project-blob blob-orange"></div>
                     </div>
                     <h3 class="project-title">Dota 2 Hero Wiki</h3>
                     <p class="project-desc">A personal project showcasing Android fundamentals through a Dota 2 Encyclopedia. Features <b>RecyclerView</b>, <b>Intents</b>, and custom detail views.</p>
-                    <div class="project-tags">
-                        <span>Android</span>
-                        <span>Intents</span>
-                        <span>RecyclerView</span>
+                    <div class="project-card-footer">
+                        <div class="project-tags">
+                            <span>Android</span>
+                            <span>Kotlin</span>
+                            <span>RecyclerView</span>
+                        </div>
                     </div>
                 </div>
             </div>
