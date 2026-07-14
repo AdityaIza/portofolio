@@ -25,7 +25,7 @@ def rewrite_html():
                                     <span class="card-type">Internship</span>
                                 </div>
                             </div>
-                            <div class="bento-date">Dec 2025 - Present</div>
+                            <div class="bento-date">Dec 2025 - Jun 2026</div>
                         </div>
                         <div class="bento-body">
                             <ul class="bento-details">
