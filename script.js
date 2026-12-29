@@ -4,27 +4,27 @@
   var CASE_STUDIES = {
     'brd-platform': {
       org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
-      title: 'Centralized BRD Management & LLM Solution Review Platform',
+      title: 'Centralized BRD Management & LLM Review Platform',
       problem: 'Customer Care Management teams previously maintained Business Requirement Documents as scattered Word files on individual laptops, creating version drift, manual review bottlenecks, and no shared search across initiatives.',
-      architecture: 'Built as a full-stack Next.js and React web application backed by Bun, ElysiaJS, Prisma ORM, and PostgreSQL, with 41 documented REST endpoints in Swagger/Scalar and strict per-user chat isolation for Gemini and Claude API calls.',
+      architecture: 'Built as a full-stack Next.js and React web application backed by Bun, ElysiaJS, Prisma ORM, and PostgreSQL, with OpenAPI/Swagger REST documentation and per-user chat isolation for Gemini and Claude API calls.',
       deliverables: [
-        'Five-step BRD Generator Wizard with automated Word (.docx) and PDF export following Telkomsel master template structure.',
-        'Role-based access control across 5 official roles plus Assisted and Non-Assisted channel scoping with a 3-stage approval and revision workflow.',
-        'Interactive LLM document Q&A, Figma prototype visual review, and Recharts executive Kanban and benefit tracking dashboards.'
+        'Guided BRD generator wizard with automated Word (.docx) and PDF export standardized to division templates.',
+        'Multi-role access control (RBAC) with structured approval, revision tracking, and audit trails across channels.',
+        'Interactive LLM document Q&A, UI prototype review, and Recharts operational dashboards adopted department-wide.'
       ],
-      accessLabel: 'Internal enterprise platform (source code under NDA).'
+      accessLabel: 'Internal enterprise platform (source code and internal workflows under NDA).'
     },
     'compliance-platform': {
       org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
-      title: 'National GraPARI Compliance & Analytics Platform (RAISA)',
-      problem: 'Nationwide GraPARI operations across all 4 Indonesian Areas (480+ outlets, 3,050+ employees, 76 partner entities) required a reliable, self-hosted rebuild to manage outlet profiles, weighted compliance checklists, partner fee calculations, and reconciliation approvals without spreadsheet errors.',
-      architecture: 'Rebuilt end-to-end in Python and Flask (8 core modules, 60 routes, 34 templates) backed by PostgreSQL and isolated Docker Compose deployment, guarded by 26 automated pytest unit and integration tests.',
+      title: 'National GraPARI Operational & Compliance Platform',
+      problem: 'Nationwide service center operations across all 4 Indonesian regions required a reliable, self-hosted rebuild to manage outlet profiles, weighted compliance checklists, partner fee reporting, and reconciliation approvals without manual spreadsheet errors.',
+      architecture: 'Rebuilt end-to-end in Python and Flask (8 core operational modules) backed by PostgreSQL and isolated Docker Compose deployment, guarded by automated pytest unit and integration test suites.',
       deliverables: [
-        'National outlet directory covering 480+ GraPARI outlets across Area 1-4 with coordinate mapping, 35 equipment parameters, and 117 official weighted operational criteria.',
-        'Bulk CSV and Excel import/export templates covering managed operation plans, 60-criteria partner compliance audits, 29 back-checking items, and quarterly fee summaries.',
-        'Maker-checker BAST reconciliation approval workflow, authenticated evidence downloads, RBAC administration (680+ accounts), and full 8-module live production UAT (0 JS/500 errors, 12 prioritized defects documented).'
+        'National outlet directory spanning all 4 operational regions with coordinate mapping, equipment tracking, and weighted operational checklists.',
+        'Bulk CSV and Excel import/export pipelines covering operational plans, compliance audits, and periodic performance summaries.',
+        'Maker-checker approval workflows, authenticated evidence downloads, RBAC user administration, and end-to-end UAT verification.'
       ],
-      accessLabel: 'Internal enterprise platform (source code under NDA).'
+      accessLabel: 'Internal enterprise platform (source code and internal workflows under NDA).'
     },
     'fwc': {
       org: 'PT Kereta Cepat Indonesia China (KCIC)',
@@ -51,8 +51,8 @@
     },
     'kawa': {
       org: 'Pamulang University (S1 Information Systems & S2 Informatics)',
-      title: 'KAWA Student Code of Conduct App',
-      problem: 'Campus student conduct reporting and Student Activity Credit (KAM) point adjustments were handled manually on paper, slowing officer follow-up and record reconciliation.',
+      title: 'KAWA (Kredit Aktivitas Mahasiswa)',
+      problem: 'Campus student conduct reporting and Kredit Aktivitas Mahasiswa point adjustments were handled manually on paper, slowing officer follow-up and record reconciliation.',
       architecture: 'Flutter mobile client communicating with REST APIs, Firebase authentication, camera capture, and CCTV facial recognition services.',
       deliverables: [
         'Digitized the full workflow from violation capture and officer notification to credit point deduction and student summons.',
