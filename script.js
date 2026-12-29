@@ -16,13 +16,13 @@
     },
     'compliance-platform': {
       org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
-      title: 'Operational Compliance & Analytics Web Platform',
-      problem: 'Regional customer service operations needed a reliable, self-hosted web system to manage outlet profiles, weighted compliance checklists, partner fee calculations, and reconciliation approvals without manual spreadsheet errors.',
-      architecture: 'Developed in Python and Flask backed by PostgreSQL and isolated Docker Compose deployment, using automated pytest unit and integration suites to guard scoring formulas and import/export parsers.',
+      title: 'National GraPARI Compliance & Analytics Platform (RAISA)',
+      problem: 'Nationwide GraPARI operations across all 4 Indonesian Areas (480+ outlets, 3,050+ employees, 76 partner entities) required a reliable, self-hosted rebuild to manage outlet profiles, weighted compliance checklists, partner fee calculations, and reconciliation approvals without spreadsheet errors.',
+      architecture: 'Rebuilt end-to-end in Python and Flask (8 core modules, 60 routes, 34 templates) backed by PostgreSQL and isolated Docker Compose deployment, guarded by 26 automated pytest unit and integration tests.',
       deliverables: [
-        'National outlet directory with coordinate mapping, equipment checklists, and 117 official weighted operational criteria.',
-        'Bulk CSV and Excel import/export templates covering managed operation plans, partner compliance audits, and fee summaries.',
-        'Maker-checker BAST reconciliation approval workflow, authenticated evidence downloads, and RBAC user administration.'
+        'National outlet directory covering 480+ GraPARI outlets across Area 1-4 with coordinate mapping, 35 equipment parameters, and 117 official weighted operational criteria.',
+        'Bulk CSV and Excel import/export templates covering managed operation plans, 60-criteria partner compliance audits, 29 back-checking items, and quarterly fee summaries.',
+        'Maker-checker BAST reconciliation approval workflow, authenticated evidence downloads, RBAC administration (680+ accounts), and full 8-module live production UAT (0 JS/500 errors, 12 prioritized defects documented).'
       ],
       accessLabel: 'Internal enterprise platform (source code under NDA).'
     },
