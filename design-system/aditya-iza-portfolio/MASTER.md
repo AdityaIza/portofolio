@@ -30,23 +30,22 @@ Reason: Avoids the generic AI default dark-tech cliché while maximizing long-fo
 | `--on-accent` | `#FFFFFF` | `5.92:1` on `--accent` (PASS) | Text on primary CTA button |
 | `--status-ok` | `#1E6B45` | `5.94:1` on `--bg` (PASS) | Verified credential & copy-success status (paired with text, never color-only) |
 
-### Dark Mode (Toggleable: Warm Charcoal Ink)
-Reason: Satisfies R-21 & R-34 by offering a complete, verified dark mode for readers in low-light environments, persisted in `localStorage`.
+### Dark Mode (Toggleable: Midnight Obsidian Slate)
+Reason: Satisfies R-21 & R-34 with a crisp, non-muddy dark theme (ivory primary buttons + restrained terracotta editorial accent), opt-in via header toggle and persisted in `localStorage`.
 
 | Token | Hex | Contrast Verified (`contrast-check.py`) | Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#131210` | Base ground | Page canvas |
-| `--surface` | `#1C1B18` | Elevated sheet | Flagship case panel, modals |
-| `--surface-subtle` | `#25231F` | Recessed band | Filter bar, metadata tags |
-| `--ink` | `#F2EFE9` | `16.31:1` on `--bg` (PASS) | Headings, primary copy |
-| `--ink-secondary` | `#C6C1B7` | `10.44:1` on `--bg` (PASS) | Descriptions, bullet points |
-| `--ink-muted` | `#A8A297` | `7.38:1` on `--bg`, `6.79:1` on `--surface`, `6.18:1` on `--surface-subtle` (PASS) | Dates, index numbers, captions |
-| `--border` | `#322F2A` | Hairline divider | Structural rules |
-| `--border-strong` | `#807A70` | `4.40:1` on `--bg` (PASS 3:1+ non-text) | Interactive boundaries |
-| `--accent` | `#EB7352` | `6.34:1` on `--bg`, `5.83:1` on `--surface` (PASS) | Deliberate accent |
-| `--accent-hover` | `#F28C6F` | `7.81:1` with `--on-accent` (PASS) | Primary button hover |
-| `--on-accent` | `#131210` | `6.34:1` on `--accent` (PASS) | Text on primary CTA button |
-| `--status-ok` | `#56C289` | `8.45:1` on `--bg` (PASS) | Verified status paired with text |
+| `--bg` | `#0D0F12` | Base ground | Page canvas |
+| `--surface` | `#15181E` | Elevated sheet | Flagship case panel, modals, photo cards |
+| `--surface-subtle` | `#1D222B` | Recessed band | Filter bar, metadata tags |
+| `--ink` | `#F3F4F6` | `17.44:1` on `--bg` (PASS) | Headings, primary copy |
+| `--ink-secondary` | `#C2C8D1` | `11.40:1` on `--bg` (PASS) | Descriptions, bullet points |
+| `--ink-muted` | `#9AA3B0` | `7.53:1` on `--bg`, `6.98:1` on `--surface`, `6.26:1` on `--surface-subtle` (PASS) | Dates, index numbers, captions |
+| `--border` | `#262B35` | Hairline divider | Structural rules |
+| `--border-strong` | `#768091` | `4.81:1` on `--bg` (PASS 3:1+ non-text) | Interactive boundaries |
+| `--accent` | `#F27959` | `7.00:1` on `--bg`, `6.48:1` on `--surface` (PASS) | Active nav rule, inline links, focus ring |
+| `--cta-bg` / `--cta-ink` | `#F3F4F6` / `#0D0F12` | `17.44:1` (PASS) | High-contrast ivory primary CTA & active filter |
+| `--status-ok` | `#52C98A` | `9.21:1` on `--bg`, `8.53:1` on `--surface` (PASS) | Verified status paired with text |
 
 ## Typography (R-06)
 - **Display / Section Headings:** `Newsreader` (serif, optical size, 400/500/600). Reason: conveys editorial clarity, system specification rigor, and human authorship instead of generic tech sans defaults.
