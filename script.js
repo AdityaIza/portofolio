@@ -383,6 +383,33 @@
     });
   });
 
+  var photoDialog = document.getElementById('photo-dialog');
+  var photoDialogTag = document.getElementById('photo-dialog-tag');
+  var photoDialogTitle = document.getElementById('photo-dialog-title');
+  var photoDialogImg = document.getElementById('photo-dialog-img');
+  var photoDialogCaption = document.getElementById('photo-dialog-caption');
+  wireDialogClose(photoDialog);
+
+  document.querySelectorAll('[data-photo-src]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!photoDialog) return;
+      lastDialogTrigger = btn;
+      var src = btn.getAttribute('data-photo-src');
+      var tag = btn.getAttribute('data-photo-tag') || 'Beyond Work';
+      var title = btn.getAttribute('data-photo-title') || tag;
+      var caption = btn.getAttribute('data-photo-caption') || '';
+      var imgEl = btn.querySelector('img');
+      var alt = imgEl ? imgEl.getAttribute('alt') : caption;
+
+      photoDialogTag.textContent = tag;
+      photoDialogTitle.textContent = title;
+      photoDialogImg.src = src;
+      photoDialogImg.alt = alt || '';
+      photoDialogCaption.textContent = caption;
+      photoDialog.showModal();
+    });
+  });
+
   var copyEmailBtn = document.getElementById('copy-email-btn');
   var copyFeedback = document.getElementById('copy-feedback');
   var EMAIL = 'adityaiza56@gmail.com';

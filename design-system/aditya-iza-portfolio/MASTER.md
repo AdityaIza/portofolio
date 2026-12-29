@@ -4,11 +4,11 @@
 Reading this as: Personal engineering portfolio and technical dossier for engineering managers, recruiters, and enterprise product teams, in a warm editorial monograph style with crisp architectural hairlines and dual light/dark themes, dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 - **ENERGY 2 (Balanced):** Confident editorial hierarchy with clear focal points; no loud neon gradients, floating blobs, or artificial urgency.
-- **RHYTHM 3 (Varied):** Every section uses a distinct layout driven by its content (asymmetric split hero, two-column chronological ledger, flagship + filterable case index, four-row technical specification matrix, split credentials + collapsible certificate archive, typographic reading list, two-column contact footer).
+- **RHYTHM 3 (Varied):** Every section uses a distinct layout driven by its content (asymmetric split hero, two-column chronological ledger, flagship + filterable case index, four-row technical specification matrix, split credentials + collapsible certificate archive, typographic reading list, editorial photo essay + short field clips, two-column contact footer).
 - **MOTION 1 (Calm):** Purposeful state transitions on hover, focus, filter changes, theme switch, and dialog open/close only. Zero infinite loops, zero scroll-fade wallpaper, zero typing gimmicks, zero mouse-tracking glow. Full `prefers-reduced-motion` support.
 
 ## Identity Motif
-Architectural index numerals (`01 / Experience` through `05 / Writing`) paired with crisp `1px` full-width structural hairlines. This motif echoes engineering specifications and printed technical monographs, giving the portfolio a distinct identity that survives the brand swap test (R-20, R-30).
+Architectural index numerals (`01 / Experience` through `07 / Contact`) paired with crisp `1px` full-width structural hairlines. This motif echoes engineering specifications and printed technical monographs, giving the portfolio a distinct identity that survives the brand swap test (R-20, R-30).
 
 ## Color Palette (2 core neutral-ink families + 1 deliberate accent, WCAG AA verified)
 
