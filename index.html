@@ -10,18 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <script>
-    // Default to the warm-paper light theme unless the visitor explicitly chose dark mode.
-    (function () {
-      try {
-        var saved = localStorage.getItem('aditya-theme');
-        var theme = saved === 'dark' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -113,7 +102,7 @@
             <div class="dossier-row">
               <dt>Direct Links</dt>
               <dd class="dossier-links">
-                <a href="mailto:adityaiza56@gmail.com">Email</a>
+                <a href="#contact" data-mail-trigger>Email</a>
                 <span aria-hidden="true">/</span>
                 <a href="https://github.com/AdityaIza" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <span aria-hidden="true">/</span>
@@ -226,7 +215,7 @@
 
           <div class="search-wrap">
             <label for="project-search" class="sr-only">Filter projects by technology or keyword</label>
-            <input type="search" id="project-search" class="search-input" placeholder="Filter by stack (e.g. Python, Flutter, SQL)" autocomplete="off">
+            <input type="search" id="project-search" class="search-input" maxlength="80" placeholder="Filter by stack (e.g. Python, Flutter, SQL)" autocomplete="off">
           </div>
         </div>
 
@@ -718,7 +707,7 @@
           Based in Jakarta, Indonesia. Reach out directly by email for software engineering roles, full-stack web or mobile builds, or internal systems work.
         </p>
         <div class="footer-actions">
-          <a href="mailto:adityaiza56@gmail.com" class="btn btn-primary">Email adityaiza56@gmail.com</a>
+          <a href="#contact" class="btn btn-primary" data-mail-trigger>Send an email</a>
           <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy email</button>
           <a href="CV_Aditya_Iza_Nurrahman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download CV (PDF)</a>
         </div>

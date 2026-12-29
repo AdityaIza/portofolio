@@ -272,7 +272,7 @@
       caseOrg.textContent = data.org;
       caseTitle.textContent = data.title;
 
-      caseBody.innerHTML = '';
+      caseBody.replaceChildren();
 
       var hProblem = document.createElement('h3');
       hProblem.textContent = 'Problem Context';
@@ -300,7 +300,7 @@
 
       caseBody.append(hProblem, pProblem, hArch, pArch, hDel, ul, hAccess, pAccess);
 
-      caseFoot.innerHTML = '';
+      caseFoot.replaceChildren();
       if (data.repoUrl) {
         var repoLink = document.createElement('a');
         repoLink.href = data.repoUrl;
@@ -410,23 +410,40 @@
     });
   });
 
+  // Assemble contact address at runtime to deter static HTML email-scraping bots.
+  function resolveContactEmail() {
+    var user = [97, 100, 105, 116, 121, 97, 105, 122, 97, 53, 54]
+      .map(function (c) { return String.fromCharCode(c); })
+      .join('');
+    var domain = ['gmail', 'com'].join('.');
+    return user + '@' + domain;
+  }
+
+  document.querySelectorAll('[data-mail-trigger]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.location.href = 'mailto:' + resolveContactEmail();
+    });
+  });
+
   var copyEmailBtn = document.getElementById('copy-email-btn');
   var copyFeedback = document.getElementById('copy-feedback');
-  var EMAIL = 'adityaiza56@gmail.com';
 
   if (copyEmailBtn && copyFeedback) {
     copyEmailBtn.addEventListener('click', function () {
+      var addr = resolveContactEmail();
+
       function showSuccess() {
-        copyFeedback.textContent = 'Copied ' + EMAIL + ' to clipboard.';
+        copyFeedback.textContent = 'Copied ' + addr + ' to clipboard.';
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(showSuccess).catch(function () {
-          copyFeedback.textContent = 'Email address: ' + EMAIL;
+        navigator.clipboard.writeText(addr).then(showSuccess).catch(function () {
+          copyFeedback.textContent = 'Email address: ' + addr;
         });
       } else {
         var temp = document.createElement('textarea');
-        temp.value = EMAIL;
+        temp.value = addr;
         temp.setAttribute('readonly', '');
         temp.style.position = 'absolute';
         temp.style.left = '-9999px';
@@ -436,7 +453,7 @@
           document.execCommand('copy');
           showSuccess();
         } catch (e) {
-          copyFeedback.textContent = 'Email address: ' + EMAIL;
+          copyFeedback.textContent = 'Email address: ' + addr;
         }
         document.body.removeChild(temp);
       }
