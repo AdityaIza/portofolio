@@ -32,8 +32,8 @@
       problem: 'Membership registration, ticketing workflows, and discount voucher coordination across Whoosh stations previously relied heavily on manual cross-department handoffs.',
       architecture: 'Full-stack web platform built with Next.js, Bun, ElysiaJS, Prisma ORM, and PostgreSQL, protected with Cloudflare, Firebase, and reCAPTCHA for production station workloads.',
       deliverables: [
-        'Deployed live across all 4 Whoosh High-Speed Rail stations and featured on KCIC official social media channels.',
-        'Automated end-to-end membership and voucher workflows spanning Finance, Marketing, Customer Care, and Sales.',
+        'Deployed live across all 4 Whoosh High-Speed Rail stations and promoted publicly on Whoosh trains and KCIC official Instagram channels.',
+        'Adopted across Finance, Marketing, Customer Care, and Sales departments to automate end-to-end membership and voucher workflows.',
         'Reduced approximately 80% of previously manual operational processes.'
       ],
       accessLabel: 'Internal production system at KCIC (source code under NDA).'
@@ -44,8 +44,8 @@
       problem: 'Tracking departmental KPIs across more than 2,000 employees required consistent data capture and scalable reporting without coupling every department into one monolith.',
       architecture: 'Structured using Microservices architecture and Docker containers with Next.js frontend dashboards and PostgreSQL persistence.',
       deliverables: [
-        'Standardized performance tracking and management reporting across KCIC departments for 2,000+ employees.',
-        'Containerized deployment workflow coordinated with QA, Product Owner, and DevOps teams via Jira and Git.'
+        'Live in production and rolled out company-wide across 2,000+ KCIC employees for standardized departmental performance tracking.',
+        'Delivered through daily standups, weekly progress reviews, and containerized deployment with QA, Product Owner, and DevOps teams via Jira and Git.'
       ],
       accessLabel: 'Internal production system at KCIC (source code under NDA).'
     },
