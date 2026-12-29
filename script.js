@@ -1,113 +1,418 @@
-// ====== NAVBAR SCROLL EFFECT ======
-const navbar = document.getElementById('navbar');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('section[id]');
+(function () {
+  'use strict';
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+  var CASE_STUDIES = {
+    'brd-platform': {
+      org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
+      title: 'Centralized BRD Management & LLM Solution Review Platform',
+      problem: 'Customer Care Management teams previously maintained Business Requirement Documents as scattered Word files on individual laptops, creating version drift, manual review bottlenecks, and no shared search across initiatives.',
+      architecture: 'Built as a full-stack Next.js and React web application backed by Bun, ElysiaJS, Prisma ORM, and PostgreSQL, with 41 documented REST endpoints in Swagger/Scalar and strict per-user chat isolation for Gemini and Claude API calls.',
+      deliverables: [
+        'Five-step BRD Generator Wizard with automated Word (.docx) and PDF export following Telkomsel master template structure.',
+        'Role-based access control across 5 official roles plus Assisted and Non-Assisted channel scoping with a 3-stage approval and revision workflow.',
+        'Interactive LLM document Q&A, Figma prototype visual review, and Recharts executive Kanban and benefit tracking dashboards.'
+      ],
+      accessLabel: 'Internal enterprise platform (source code under NDA).'
+    },
+    'compliance-platform': {
+      org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
+      title: 'Operational Compliance & Analytics Web Platform',
+      problem: 'Regional customer service operations needed a reliable, self-hosted web system to manage outlet profiles, weighted compliance checklists, partner fee calculations, and reconciliation approvals without manual spreadsheet errors.',
+      architecture: 'Developed in Python and Flask backed by PostgreSQL and isolated Docker Compose deployment, using automated pytest unit and integration suites to guard scoring formulas and import/export parsers.',
+      deliverables: [
+        'National outlet directory with coordinate mapping, equipment checklists, and 117 official weighted operational criteria.',
+        'Bulk CSV and Excel import/export templates covering managed operation plans, partner compliance audits, and fee summaries.',
+        'Maker-checker BAST reconciliation approval workflow, authenticated evidence downloads, and RBAC user administration.'
+      ],
+      accessLabel: 'Internal enterprise platform (source code under NDA).'
+    },
+    'fwc': {
+      org: 'PT Kereta Cepat Indonesia China (KCIC)',
+      title: 'Frequent Woosh Card (FWC) Platform',
+      problem: 'Membership registration, ticketing workflows, and discount voucher coordination across Whoosh stations previously relied heavily on manual cross-department handoffs.',
+      architecture: 'Full-stack web platform built with Next.js, Bun, ElysiaJS, Prisma ORM, and PostgreSQL, protected with Cloudflare, Firebase, and reCAPTCHA for production station workloads.',
+      deliverables: [
+        'Deployed live across all 4 Whoosh High-Speed Rail stations and featured on KCIC official social media channels.',
+        'Automated end-to-end membership and voucher workflows spanning Finance, Marketing, Customer Care, and Sales.',
+        'Reduced approximately 80% of previously manual operational processes.'
+      ],
+      accessLabel: 'Internal production system at KCIC (source code under NDA).'
+    },
+    'kpi-system': {
+      org: 'PT Kereta Cepat Indonesia China (KCIC)',
+      title: 'KCIC KPI Management System',
+      problem: 'Tracking departmental KPIs across more than 2,000 employees required consistent data capture and scalable reporting without coupling every department into one monolith.',
+      architecture: 'Structured using Microservices architecture and Docker containers with Next.js frontend dashboards and PostgreSQL persistence.',
+      deliverables: [
+        'Standardized performance tracking and management reporting across KCIC departments for 2,000+ employees.',
+        'Containerized deployment workflow coordinated with QA, Product Owner, and DevOps teams via Jira and Git.'
+      ],
+      accessLabel: 'Internal production system at KCIC (source code under NDA).'
+    },
+    'kawa': {
+      org: 'Pamulang University (S1 Information Systems & S2 Informatics)',
+      title: 'KAWA Student Code of Conduct App',
+      problem: 'Campus student conduct reporting and Student Activity Credit (KAM) point adjustments were handled manually on paper, slowing officer follow-up and record reconciliation.',
+      architecture: 'Flutter mobile client communicating with REST APIs, Firebase authentication, camera capture, and CCTV facial recognition services.',
+      deliverables: [
+        'Digitized the full workflow from violation capture and officer notification to credit point deduction and student summons.',
+        'Secured IDR 150,000,000 in incubation funding for continued development.',
+        'Registered as an official copyrighted computer program with Indonesia Directorate General of Intellectual Property (DJKI).'
+      ],
+      accessLabel: 'University collaboration under NDA; copyright registered with DJKI.'
+    },
+    'pangankita': {
+      org: 'Bangkit Academy 2024 (Google, GoTo & Traveloka)',
+      title: 'PanganKita Direct Agricultural Platform',
+      problem: 'Smallholder farmers often face long intermediary chains that reduce price transparency and margins between harvest and retail consumers.',
+      architecture: 'Native Android application written in Kotlin with Retrofit networking, TensorFlow Lite food classification, and a Google Cloud backend built by a 7-person cross-functional team.',
+      deliverables: [
+        'Implemented direct farmer-to-consumer listing and discovery flows in Kotlin.',
+        'Integrated machine-learning produce classification with cloud APIs and presented the live build to Google, GoTo, and Traveloka judges.'
+      ],
+      accessLabel: 'Open source capstone organization on GitHub.',
+      repoUrl: 'https://github.com/pangan-kita'
+    }
+  };
+
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('theme-toggle');
+  var themeLabel = document.getElementById('theme-toggle-label');
+
+  function syncThemeControl() {
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+  }
+
+  syncThemeControl();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('aditya-theme', next);
+      } catch (e) {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+      syncThemeControl();
+    });
+  }
+
+  var menuToggle = document.getElementById('menu-toggle');
+  var mobileDrawer = document.getElementById('mobile-drawer');
+  var drawerClose = document.getElementById('drawer-close');
+
+  function setDrawerOpen(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open && drawerClose) {
+      drawerClose.focus();
+    } else if (!open) {
+      menuToggle.focus();
+    }
+  }
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', function () {
+      setDrawerOpen(mobileDrawer.hidden);
+    });
+
+    if (drawerClose) {
+      drawerClose.addEventListener('click', function () {
+        setDrawerOpen(false);
+      });
     }
 
-    // Active link on scroll
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.offsetHeight;
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
+    mobileDrawer.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close-drawer') || e.target.classList.contains('mobile-nav-link')) {
+        setDrawerOpen(false);
+      }
     });
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('data-section') === current) {
-            link.classList.add('active');
-        }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) {
+        setDrawerOpen(false);
+      }
     });
-});
+  }
 
-// ====== MOBILE MENU TOGGLE ======
-const navToggle = document.getElementById('nav-toggle');
-const navMenu = document.getElementById('nav-menu');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
 
-navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
+  if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var activeId = entry.target.getAttribute('id');
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-section') === activeId) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
 
-// Close menu when clicking a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navToggle.classList.remove('active');
-        navMenu.classList.remove('active');
+    sections.forEach(function (sec) {
+      sectionObserver.observe(sec);
     });
-});
+  }
 
-// ====== SCROLL ANIMATIONS (AOS replacement) ======
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var projectCards = Array.prototype.slice.call(document.querySelectorAll('#projects-grid .project-card'));
+  var searchInput = document.getElementById('project-search');
+  var projectsStatus = document.getElementById('projects-status');
+  var projectsEmpty = document.getElementById('projects-empty');
+  var resetProjectsBtn = document.getElementById('reset-projects');
+  var activeCategory = 'all';
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('aos-animate');
+  function applyProjectFilters() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var visibleCount = 0;
+    var visibleSecondary = [];
+
+    projectCards.forEach(function (card) {
+      card.classList.remove('is-solo-last');
+      var cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+      var keywords = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
+      var matchesCat = activeCategory === 'all' || cats.indexOf(activeCategory) !== -1;
+      var matchesQuery = !query || keywords.indexOf(query) !== -1;
+      var show = matchesCat && matchesQuery;
+      card.hidden = !show;
+      if (show) {
+        visibleCount += 1;
+        if (!card.classList.contains('project-flagship')) {
+          visibleSecondary.push(card);
         }
+      }
     });
-}, observerOptions);
 
-document.querySelectorAll('[data-aos]').forEach(el => {
-    observer.observe(el);
-});
-
-// ====== SMOOTH SCROLL FOR CTA ======
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    });
-});
-
-// ====== TYPING EFFECT FOR TAGLINE ======
-const tagline = document.querySelector('.hero-tagline');
-if (tagline) {
-    const text = tagline.textContent;
-    tagline.textContent = '';
-    tagline.style.opacity = '0.5';
-    let i = 0;
-
-    function typeWriter() {
-        if (i < text.length) {
-            tagline.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, 60);
-        }
+    if (visibleSecondary.length % 2 === 1) {
+      visibleSecondary[visibleSecondary.length - 1].classList.add('is-solo-last');
     }
 
-    // Start typing when page loads
-    setTimeout(typeWriter, 800);
-}
+    if (projectsStatus) {
+      projectsStatus.textContent = 'Showing ' + visibleCount + ' of ' + projectCards.length + ' projects';
+    }
+    if (projectsEmpty) {
+      projectsEmpty.hidden = visibleCount > 0;
+    }
+  }
 
-// ====== PARALLAX GLOW ======
-const heroGlow = document.querySelector('.hero-bg-glow');
-if (heroGlow) {
-    window.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 30;
-        const y = (e.clientY / window.innerHeight - 0.5) * 30;
-        heroGlow.style.transform = `translate(${x}px, ${y}px)`;
+  applyProjectFilters();
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      applyProjectFilters();
     });
-}
+  });
 
-// ====== STAGGER ANIMATIONS FOR CARDS ======
-const staggerElements = document.querySelectorAll('.project-card, .cert-card, .blog-card');
-staggerElements.forEach((el, index) => {
-    el.style.transitionDelay = `${index * 0.1}s`;
-});
+  if (searchInput) {
+    searchInput.addEventListener('input', applyProjectFilters);
+  }
 
-console.log('🚀 Portfolio loaded — Aditya Iza Nurrahman');
+  if (resetProjectsBtn) {
+    resetProjectsBtn.addEventListener('click', function () {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      filterBtns.forEach(function (b) {
+        var active = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      applyProjectFilters();
+    });
+  }
+
+  var lastDialogTrigger = null;
+
+  function wireDialogClose(dialog) {
+    if (!dialog) return;
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog || e.target.hasAttribute('data-close-dialog')) {
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('close', function () {
+      if (lastDialogTrigger && typeof lastDialogTrigger.focus === 'function') {
+        lastDialogTrigger.focus();
+      }
+    });
+  }
+
+  var caseDialog = document.getElementById('case-dialog');
+  var caseOrg = document.getElementById('case-dialog-org');
+  var caseTitle = document.getElementById('case-dialog-title');
+  var caseBody = document.getElementById('case-dialog-body');
+  var caseFoot = document.getElementById('case-dialog-foot');
+  wireDialogClose(caseDialog);
+
+  document.querySelectorAll('[data-open-case]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-open-case');
+      var data = CASE_STUDIES[id];
+      if (!data || !caseDialog) return;
+
+      lastDialogTrigger = btn;
+      caseOrg.textContent = data.org;
+      caseTitle.textContent = data.title;
+
+      caseBody.innerHTML = '';
+
+      var hProblem = document.createElement('h3');
+      hProblem.textContent = 'Problem Context';
+      var pProblem = document.createElement('p');
+      pProblem.textContent = data.problem;
+
+      var hArch = document.createElement('h3');
+      hArch.textContent = 'Architecture & Stack';
+      var pArch = document.createElement('p');
+      pArch.textContent = data.architecture;
+
+      var hDel = document.createElement('h3');
+      hDel.textContent = 'Key Deliverables';
+      var ul = document.createElement('ul');
+      data.deliverables.forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+
+      var hAccess = document.createElement('h3');
+      hAccess.textContent = 'Access';
+      var pAccess = document.createElement('p');
+      pAccess.textContent = data.accessLabel;
+
+      caseBody.append(hProblem, pProblem, hArch, pArch, hDel, ul, hAccess, pAccess);
+
+      caseFoot.innerHTML = '';
+      if (data.repoUrl) {
+        var repoLink = document.createElement('a');
+        repoLink.href = data.repoUrl;
+        repoLink.target = '_blank';
+        repoLink.rel = 'noopener noreferrer';
+        repoLink.className = 'btn btn-primary btn-sm';
+        repoLink.textContent = 'Open GitHub repository';
+        caseFoot.appendChild(repoLink);
+      }
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'btn btn-secondary btn-sm';
+      closeBtn.textContent = 'Close';
+      closeBtn.setAttribute('data-close-dialog', '');
+      caseFoot.appendChild(closeBtn);
+
+      caseDialog.showModal();
+    });
+  });
+
+  var toggleCertsBtn = document.getElementById('toggle-certs');
+  var certExtraList = document.getElementById('cert-extra-list');
+
+  if (toggleCertsBtn && certExtraList) {
+    toggleCertsBtn.addEventListener('click', function () {
+      var willShow = certExtraList.hidden;
+      certExtraList.hidden = !willShow;
+      toggleCertsBtn.setAttribute('aria-expanded', String(willShow));
+      toggleCertsBtn.textContent = willShow ? 'Show fewer certificates' : 'Show all 11 certificates';
+    });
+  }
+
+  var certDialog = document.getElementById('cert-dialog');
+  var certDialogId = document.getElementById('cert-dialog-id');
+  var certDialogTitle = document.getElementById('cert-dialog-title');
+  var certDialogImg = document.getElementById('cert-dialog-img');
+  var certDialogVerify = document.getElementById('cert-dialog-verify');
+  var certLoading = document.getElementById('cert-loading');
+  var certError = document.getElementById('cert-error');
+  wireDialogClose(certDialog);
+
+  if (certDialogImg) {
+    certDialogImg.addEventListener('load', function () {
+      certLoading.hidden = true;
+      certError.hidden = true;
+      certDialogImg.hidden = false;
+    });
+    certDialogImg.addEventListener('error', function () {
+      certLoading.hidden = true;
+      certDialogImg.hidden = true;
+      certError.hidden = false;
+    });
+  }
+
+  document.querySelectorAll('[data-cert-img]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!certDialog) return;
+      lastDialogTrigger = btn;
+      var imgSrc = btn.getAttribute('data-cert-img');
+      var title = btn.getAttribute('data-cert-title') || 'Certificate preview';
+      var id = btn.getAttribute('data-cert-id') || '';
+      var verifyUrl = btn.getAttribute('data-cert-url') || '#';
+
+      certDialogId.textContent = 'Dicoding Credential ID: ' + id;
+      certDialogTitle.textContent = title;
+      certDialogVerify.href = verifyUrl;
+
+      certLoading.hidden = false;
+      certError.hidden = true;
+      certDialogImg.hidden = true;
+      certDialogImg.alt = title + ' certificate';
+      certDialogImg.src = imgSrc;
+
+      if (certDialogImg.complete && certDialogImg.naturalWidth > 0) {
+        certLoading.hidden = true;
+        certDialogImg.hidden = false;
+      }
+
+      certDialog.showModal();
+    });
+  });
+
+  var copyEmailBtn = document.getElementById('copy-email-btn');
+  var copyFeedback = document.getElementById('copy-feedback');
+  var EMAIL = 'adityaiza56@gmail.com';
+
+  if (copyEmailBtn && copyFeedback) {
+    copyEmailBtn.addEventListener('click', function () {
+      function showSuccess() {
+        copyFeedback.textContent = 'Copied ' + EMAIL + ' to clipboard.';
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(showSuccess).catch(function () {
+          copyFeedback.textContent = 'Email address: ' + EMAIL;
+        });
+      } else {
+        var temp = document.createElement('textarea');
+        temp.value = EMAIL;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          copyFeedback.textContent = 'Email address: ' + EMAIL;
+        }
+        document.body.removeChild(temp);
+      }
+    });
+  }
+})();

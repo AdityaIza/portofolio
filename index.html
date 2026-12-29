@@ -1,902 +1,663 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditya Iza Nurrahman | Fullstack Developer</title>
-    <meta name="description" content="Portfolio of Aditya Iza Nurrahman - Fullstack Developer specializing in mobile development with Kotlin and Flutter.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya Iza Nurrahman | Software Engineer</title>
+  <meta name="description" content="Aditya Iza Nurrahman, Software Engineer building full-stack web applications, mobile apps, and internal enterprise systems for Telkomsel (via PT Infomedia Nusantara) and PT KCIC.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23F7F5F0' stroke='%23161513' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='600' fill='%23B5381A'%3EAI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    // Apply saved theme before first paint to prevent a flash of wrong colors.
+    (function () {
+      try {
+        var saved = localStorage.getItem('aditya-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- ====== NAVBAR ====== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">
-                <span class="logo-icon">&lt;/&gt;</span>
-                <span class="logo-text">Aditya Iza</span>
-            </a>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-                <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-                <li><a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a></li>
-                <li><a href="#blog" class="nav-link" data-section="blog">Blog</a></li>
-            </ul>
-            <div class="nav-socials">
-                <a href="https://www.instagram.com/adityaizaa" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/adityaiza" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/AdityaIza" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- ====== HERO SECTION ====== -->
-    <section class="hero" id="home">
-    <div class="hero-container">
-        <div class="hero-grid">
-            <div class="hero-content" data-aos="fade-right">
-                <div class="hero-greeting">
-                    <span class="line"></span>
-                    <span class="greeting-text">Hi, my name is</span>
-                </div>
-                <h1 class="hero-name">Aditya Iza<br>Nurrahman.</h1>
-                <h2 class="hero-tagline">I build things for web &amp; mobile.</h2>
-                <p class="hero-description">
-                    I'm a fullstack developer specializing in building exceptional web and mobile 
-                    experiences. Currently, I am focusing on bridging the gap between cross-platform 
-                    mobile apps and high-performance web applications.
-                </p>
-                <div class="hero-actions">
-                    <a href="#portfolio" class="hero-cta">
-                        <span class="cta-text">Check what I've done</span>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
-                <a href="CV_Aditya%20Iza%20Nurrahman.pdf" target="_blank" class="cv-card-link">
-                    <div class="cv-card">
-                        <div class="cv-card-glow"></div>
-                        <div class="cv-card-content">
-                            <div class="cv-card-header">
-                                <div class="cv-icon-box">
-                                    <i class="fas fa-file-pdf"></i>
-                                </div>
-                            </div>
-                            
-                            <div class="cv-card-body">
-                                <h3 class="cv-title">Curriculum Vitae</h3>
-                                <p class="cv-subtitle">Latest update: July 2026</p>
-                            </div>
-                            
-                            <div class="cv-card-footer">
-                                <div class="cv-main-btn">
-                                    <span>Download CV</span>
-                                    <i class="fas fa-download"></i>
-                                    <span class="btn-shimmer"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="hero-scroll">
-            <span class="scroll-text">SCROLL</span>
-            <div class="scroll-line"></div>
-        </div>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">Aditya Iza</a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#capabilities" class="nav-link" data-section="capabilities">Capabilities</a></li>
+          <li><a href="#credentials" class="nav-link" data-section="credentials">Credentials</a></li>
+          <li><a href="#writing" class="nav-link" data-section="writing">Writing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch color theme">
+          <span class="theme-toggle-text" id="theme-toggle-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>Menu</span>
+        </button>
+      </div>
     </div>
-    <div class="hero-bg-glow"></div>
-</section>
+  </header>
 
-    <!-- ====== ABOUT SECTION ====== -->
-    <section class="about" id="about">
-        <div class="section-container">
-            <h2 class="section-title-center">About Me</h2>
-            <div class="portfolio-underline"></div>
-            
-            <div class="about-editorial">
-                <div class="about-image-wrapper" data-aos="fade-right">
-                    <div class="organic-blob"></div>
-                    <img src="profile.jpeg" alt="Aditya Iza Nurrahman" class="profile-img-organic">
-                    <div class="experience-badge float-badge">
-                        <div class="badge-icon"><i class="fas fa-code"></i></div>
-                        <div class="badge-text">
-                            <span class="badge-label">Experience</span>
-                            <span class="badge-title">Fullstack Dev</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="about-glass-card" data-aos="fade-left" data-aos-delay="100">
-                    <div class="glass-content">
-                        <p class="lead-text">I'm a fresh graduate Information Systems student at Universitas Pamulang with a strong passion for fullstack development.</p>
-                        <p>My journey began at Bangkit Academy 2024, where I honed my skills in Android development using Kotlin, and has since expanded into building robust web applications using Next.js.</p>
-                        <p>Lately, I've been diving deep into Flutter for cross-platform mobile apps while simultaneously crafting responsive web experiences that focus on performance and clean design. I enjoy working on real-world projects that solve complex problems across both ecosystems.</p>
-                        <p>I'm proficient with REST APIs, Git, MVVM/MVC architectures, and technologies like Firebase, GetX, and Prisma. Whether it's implementing face recognition in mobile apps or building scalable management systems for the web, I thrive on the challenge of learning and adapting to new technologies.</p>
-                        <div class="github-link-wrapper">
-                            <a href="https://github.com/AdityaIza" target="_blank" class="github-btn">
-                                <i class="fab fa-github"></i> github.com/AdityaIza
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <nav class="mobile-drawer-panel" aria-label="Mobile navigation">
+      <div class="mobile-drawer-head">
+        <span class="mono-label">Navigation</span>
+        <button type="button" class="drawer-close" id="drawer-close">Close</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#experience" class="mobile-nav-link">01 / Experience</a></li>
+        <li><a href="#projects" class="mobile-nav-link">02 / Projects</a></li>
+        <li><a href="#capabilities" class="mobile-nav-link">03 / Capabilities</a></li>
+        <li><a href="#credentials" class="mobile-nav-link">04 / Credentials</a></li>
+        <li><a href="#writing" class="mobile-nav-link">05 / Writing</a></li>
+        <li><a href="#contact" class="mobile-nav-link">06 / Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="CV_Aditya%20Iza%20Nurrahman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Download CV (PDF)</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker mono-label">Jakarta, Indonesia</p>
+          <h1 class="hero-title">Aditya Iza Nurrahman</h1>
+          <p class="hero-lead">
+            Software Engineer building full-stack web platforms, mobile applications, and internal enterprise systems for Telkomsel (via PT Infomedia Nusantara) and previously PT Kereta Cepat Indonesia China (KCIC).
+          </p>
+          <p class="hero-summary">
+            My day-to-day work covers the full delivery cycle: gathering requirements and authoring BRDs with operational teams, designing system flows, shipping Next.js, Bun, ElysiaJS, Python, and Flask services, validating complex SQL queries, running multi-role QA and UAT cycles, and supporting live users.
+          </p>
+          <div class="hero-actions">
+            <a href="CV_Aditya%20Iza%20Nurrahman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download CV (PDF)</a>
+            <a href="#experience" class="btn btn-secondary">Read experience</a>
+          </div>
         </div>
+
+        <aside class="hero-dossier" aria-label="Engineer profile summary">
+          <figure class="portrait-frame">
+            <img src="profile.jpeg" alt="Portrait of Aditya Iza Nurrahman" width="420" height="480" loading="eager">
+          </figure>
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>Current Role</dt>
+              <dd>Forward Deployed Software Engineer, Telkomsel Smart Office (via PT Infomedia Nusantara)</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Education</dt>
+              <dd>B.Sc. Information Systems, Pamulang University (GPA 3.74 / 4.00)</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>CV Revision</dt>
+              <dd>December 2026 (2-page ATS PDF)</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Direct Links</dt>
+              <dd class="dossier-links">
+                <a href="mailto:adityaiza56@gmail.com">Email</a>
+                <span aria-hidden="true">/</span>
+                <a href="https://github.com/AdityaIza" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">/</span>
+                <a href="https://www.linkedin.com/in/adityaiza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
     </section>
 
-    <!-- ====== TECHNOLOGIES SECTION ====== -->
-    <section class="technologies">
-        <div class="section-container">
-            <div class="tech-header">
-                <span class="tech-label">TECHNOLOGIES I USE</span>
-                <div class="tech-line"></div>
-            </div>
-            <div class="tech-marquee">
-                <div class="tech-track">
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML">
-                        <span>HTML</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS">
-                        <span>CSS</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JS">
-                        <span>JS</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind">
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="Kotlin">
-                        <span>Kotlin</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter">
-                        <span>Flutter</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js">
-                        <span>Next.js</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg" alt="Bun">
-                        <span>Bun</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" alt="Prisma">
-                        <span>Prisma</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL">
-                        <span>MySQL</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="Postgres">
-                        <span>Postgres</span>
-                    </div>
-                    <div class="tech-item">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>Superset</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" alt="Firebase">
-                        <span>Firebase</span>
-                    </div>
-                    <div class="tech-item">
-                        <i class="fas fa-shield-halved"></i>
-                        <span>Captcha</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
-                        <span>PHP</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL">
-                        <span>SQL</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare">
-                        <span>Cloudflare</span>
-                    </div>
-                    <!-- Duplicate for loop to ensure infinite scroll -->
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML">
-                        <span>HTML</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS">
-                        <span>CSS</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JS">
-                        <span>JS</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind">
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="Kotlin">
-                        <span>Kotlin</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter">
-                        <span>Flutter</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js">
-                        <span>Next.js</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel">
-                        <span>Laravel</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg" alt="Bun">
-                        <span>Bun</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" alt="Prisma">
-                        <span>Prisma</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL">
-                        <span>MySQL</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="Postgres">
-                        <span>Postgres</span>
-                    </div>
-                    <div class="tech-item">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>Superset</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" alt="Firebase">
-                        <span>Firebase</span>
-                    </div>
-                    <div class="tech-item">
-                        <i class="fas fa-shield-halved"></i>
-                        <span>Captcha</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
-                        <span>PHP</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL">
-                        <span>SQL</span>
-                    </div>
-                    <div class="tech-item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare">
-                        <span>Cloudflare</span>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">01 / Experience</span>
+          <h2 class="section-title">Career &amp; Engineering Delivery</h2>
         </div>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <div class="ledger-meta">
+              <p class="ledger-date mono-label">Aug 2026 - Present</p>
+              <p class="ledger-org">Telkomsel (via PT Infomedia Nusantara)</p>
+              <p class="ledger-loc">Telkomsel Smart Office, South Jakarta (On-site)</p>
+              <p class="ledger-type mono-label">Full-time / Embedded</p>
+            </div>
+            <div class="ledger-body">
+              <h3 class="ledger-role">Forward Deployed Software Engineer (Staff QA IT Advance)</h3>
+              <ul class="detail-list">
+                <li>Built a centralized Business Requirement Document (BRD) management and solution review platform with Next.js, Bun, ElysiaJS, Prisma ORM, and PostgreSQL, replacing local Word files with structured search, role-based access control (RBAC), audit trails, and Word/PDF generation.</li>
+                <li>Integrated Gemini API and Claude API into the BRD platform so teams can query selected documents interactively, draft technical specifications, review architecture alongside Figma mockups, and monitor operational metrics on Recharts dashboards.</li>
+                <li>Developed an internal operational compliance and analytics web platform using Python, Flask, PostgreSQL, and Docker, covering weighted compliance checklists, bulk CSV/Excel pipelines, maker-checker BAST approvals, RBAC user administration, and automated pytest suites.</li>
+                <li>Wrote and validated complex SQL queries across operational databases and reporting tables to extract data, reconcile metrics, and troubleshoot production discrepancies.</li>
+                <li>Executed multi-role QA and UAT test cycles, documented defects, coordinated regression retests, authored BRDs and end-to-end system flowcharts, and provided ongoing support for Customer Care Management teams.</li>
+              </ul>
+              <p class="stack-line mono-label">Next.js, TypeScript, Bun, ElysiaJS, Python, Flask, PostgreSQL, Prisma, Docker, Gemini API, Claude API, SQL, Pytest</p>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-meta">
+              <p class="ledger-date mono-label">Dec 2025 - Jul 2026</p>
+              <p class="ledger-org">PT Kereta Cepat Indonesia China (KCIC)</p>
+              <p class="ledger-loc">East Jakarta, Indonesia (On-site)</p>
+              <p class="ledger-type mono-label">Internship (8 months)</p>
+            </div>
+            <div class="ledger-body">
+              <h3 class="ledger-role">Full Stack Developer, HPIT Internal Development</h3>
+              <ul class="detail-list">
+                <li>Developed and deployed Frequent Woosh Card (FWC), an internal membership, ticketing, and discount voucher platform running in production across all 4 Whoosh train stations, reducing approximately 80% of manual processes and featured on KCIC official social media channels.</li>
+                <li>Built a KPI Management System serving 2,000+ company employees using Microservices architecture and Docker to standardize departmental performance tracking.</li>
+                <li>Maintained full-stack web applications with Next.js, React, Vue, Nuxt, Tailwind CSS, Node.js, Bun, and ElysiaJS, alongside Android and iOS mobile apps built in Flutter, React Native, and Kotlin.</li>
+                <li>Hardened application security and performance with Cloudflare, Firebase, and reCAPTCHA while collaborating across Finance, Marketing, Customer Care, Sales, UI/UX, QA, Product Owner, and DevOps teams via Jira and Git.</li>
+              </ul>
+              <p class="stack-line mono-label">Next.js, React, Vue, Nuxt, Bun, ElysiaJS, Flutter, React Native, Kotlin, Docker, PostgreSQL, Cloudflare, Firebase</p>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-meta">
+              <p class="ledger-date mono-label">Sep 2024 - Aug 2025</p>
+              <p class="ledger-org">Universitas Pamulang</p>
+              <p class="ledger-loc">South Tangerang, Indonesia (Hybrid)</p>
+              <p class="ledger-type mono-label">Contract / Cross-Degree Collaboration</p>
+            </div>
+            <div class="ledger-body">
+              <h3 class="ledger-role">Mobile Developer (KAWA Student Conduct System)</h3>
+              <ul class="detail-list">
+                <li>Built KAWA, a Flutter mobile application for reporting student code of conduct violations integrated with CCTV facial recognition, authentication, camera capture, and the university Student Activity Credit (KAM) API.</li>
+                <li>Digitized violation detection, officer notifications, credit point deductions, and student summons workflows, securing IDR 150,000,000 in incubation funding.</li>
+                <li>Recognized as co-creator on the official computer program copyright registered with Indonesia's Directorate General of Intellectual Property (DJKI).</li>
+              </ul>
+              <p class="stack-line mono-label">Flutter, Dart, REST APIs, Firebase, Facial Recognition</p>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-meta">
+              <p class="ledger-date mono-label">Feb 2024 - Jun 2024</p>
+              <p class="ledger-org">Bangkit Academy (Google, GoTo, Traveloka)</p>
+              <p class="ledger-loc">Remote, Indonesia</p>
+              <p class="ledger-type mono-label">Scholarship Cohort</p>
+            </div>
+            <div class="ledger-body">
+              <h3 class="ledger-role">Mobile Development (Android) Cohort</h3>
+              <ul class="detail-list">
+                <li>Selected as 1 of 4,650 participants from 55,000+ applicants (~8.5% acceptance rate) in the Google, GoTo, and Traveloka engineering readiness program.</li>
+                <li>Co-built PanganKita in Kotlin within a 7-person cross-functional team spanning Mobile, Machine Learning, and Cloud Computing, presenting the working app to industry judges.</li>
+              </ul>
+              <p class="stack-line mono-label">Kotlin, Android SDK, Retrofit, TensorFlow Lite, Google Cloud</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ====== EXPERIENCE SECTION ====== -->
-    <section class="experience" id="experience">
-        <div class="section-container relative">
-            
-            <div class="experience-header">
-                <span class="section-label">MY JOURNEY</span>
-                <h2 class="section-title-center">Experience & Works</h2>
-                <div class="section-dots">
-                    <span class="dot-line"></span>
-                    <span class="dot orange"></span>
-                    <span class="dot teal"></span>
-                </div>
-            </div>
-            
-            <div class="journey-timeline">
-                
-                <!-- The Unique Snaking Journey Path -->
-                <svg class="journey-curved-line" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <!-- Smooth S-Curve that weaves back and forth across the 50% centerline -->
-                    <path d="M 50,-5 
-                             C 70,15 70,25 50,35 
-                             C 30,45 30,55 50,65 
-                             C 70,75 70,85 50,105" 
-                          fill="none" stroke="url(#journeyGradient)" stroke-width="4" 
-                          stroke-dasharray="10 10" vector-effect="non-scaling-stroke" class="animated-path" />
-                    <defs>
-                        <linearGradient id="journeyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="var(--accent-orange)" />
-                            <stop offset="50%" stop-color="var(--accent-teal)" />
-                            <stop offset="100%" stop-color="var(--accent-orange)" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                
-                <!-- Experience 1 -->
-                <div class="journey-step left" data-aos="fade-right">
-                    <div class="journey-dot"></div>
-                    <div class="bento-item bento-glass journey-card">
-                        <div class="bento-header">
-                            <div class="company-icon">
-                                <i class="fas fa-train"></i>
-                            </div>
-                            <div class="bento-title-group">
-                                <h3 class="bento-title">Assist HPIT in Internal Dev</h3>
-                                <div class="bento-subtitle">
-                                    <span class="company-name">PT Kereta Cepat Indonesia China</span>
-                                    <span class="card-divider">&bull;</span>
-                                    <span class="card-type">Internship</span>
-                                </div>
-                            </div>
-                            <div class="bento-date">Dec 2025 - Jun 2026</div>
-                        </div>
-                        <div class="bento-body">
-                            <ul class="bento-details">
-                                <li>Develop and enhance internal application UI/UX using modern web frameworks including <b>Next.js, React, Vue, and Nuxt</b>.</li>
-                                <li>Build and maintain cross-platform mobile applications for Android and iOS using <b>Flutter, React Native, and Kotlin</b>.</li>
-                                <li>Manage complex application logic and integrate APIs with robust back-end services utilizing <b>Node.js, Bun, and Elysia</b>.</li>
-                                <li>Implement security solutions leveraging <b>Cloudflare, Firebase, and reCAPTCHA</b>.</li>
-                            </ul>
-                        </div>
-                        <div class="bento-footer tech-pills">
-                            <span>Next.js</span><span>Elysia JS</span><span>Bun</span><span>PostgreSQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Experience 2 -->
-                <div class="journey-step right" data-aos="fade-left">
-                    <div class="journey-dot"></div>
-                    <div class="bento-item bento-glass journey-card">
-                        <div class="bento-header">
-                            <div class="company-icon bangkit">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="bento-title-group">
-                                <h3 class="bento-title">Bangkit Academy 2024</h3>
-                                <div class="bento-subtitle">
-                                    <span class="company-name">Google, GoTo, Traveloka</span>
-                                    <span class="card-divider">&bull;</span>
-                                    <span class="card-type">Scholarship Program</span>
-                                </div>
-                            </div>
-                            <div class="bento-date">Feb '24 - Jun '24</div>
-                        </div>
-                        <div class="bento-body">
-                            <p class="bento-paragraph">Selected as one of the 4,650 participants from 55,000 applicants. Mastered Android development (Kotlin) and collaborated on a capstone project integrating mobile, cloud computing, and machine learning.</p>
-                        </div>
-                        <div class="bento-footer tech-pills">
-                            <span>Kotlin</span><span>Firebase</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Experience 3 -->
-                <div class="journey-step left" data-aos="fade-right">
-                    <div class="journey-dot"></div>
-                    <div class="bento-item bento-glass journey-card">
-                        <div class="bento-header">
-                            <div class="company-icon kaci">
-                                <i class="fas fa-bullhorn"></i>
-                            </div>
-                            <div class="bento-title-group">
-                                <h3 class="bento-title">Mobile Developer (KAM)</h3>
-                                <div class="bento-subtitle">
-                                    <span class="company-name">Student Activity Credit System</span>
-                                    <span class="card-divider">&bull;</span>
-                                    <span class="card-type">Cross-Degree Collaboration</span>
-                                </div>
-                            </div>
-                            <div class="bento-date">2024 - 2025</div>
-                        </div>
-                        <div class="bento-body">
-                            <p class="bento-paragraph">Developed a mobile reporting system for student violations using <b>Flutter</b> and <b>Machine Learning</b>. The project holds a formal valuation exceeding <b>100 Million IDR</b>.</p>
-                        </div>
-                        <div class="bento-footer tech-pills">
-                            <span>Flutter</span><span>REST API</span><span>ML</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">02 / Selected Work</span>
+          <h2 class="section-title">Systems Built &amp; Shipped</h2>
         </div>
+
+        <div class="project-controls" role="region" aria-label="Filter projects">
+          <div class="filter-group" role="group" aria-label="Filter by domain">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">Enterprise Web</button>
+            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button type="button" class="filter-btn" data-filter="data-qa" aria-pressed="false">Data &amp; QA</button>
+          </div>
+
+          <div class="search-wrap">
+            <label for="project-search" class="sr-only">Filter projects by technology or keyword</label>
+            <input type="search" id="project-search" class="search-input" placeholder="Filter by stack (e.g. Python, Flutter, SQL)" autocomplete="off">
+          </div>
+        </div>
+
+        <p class="results-meta mono-label" id="projects-status" aria-live="polite">Showing 6 of 6 projects</p>
+
+        <div class="project-empty" id="projects-empty" hidden>
+          <p class="empty-title">No projects match the current filter.</p>
+          <p class="empty-desc">Try another keyword such as Next.js, Python, Flutter, Kotlin, Docker, or SQL, or reset the filter to view all 6 systems.</p>
+          <button type="button" class="btn btn-secondary" id="reset-projects">Show all projects</button>
+        </div>
+
+        <div class="projects-layout" id="projects-grid">
+          <article class="project-card project-flagship" data-categories="enterprise data-qa" data-keywords="nextjs react typescript bun elysiajs prisma postgresql gemini claude llm recharts brd rbac telkomsel infomedia">
+            <div class="flagship-main">
+              <div class="project-topline">
+                <span class="mono-label">01 / Flagship Enterprise System</span>
+                <span class="access-tag">Internal / NDA</span>
+              </div>
+              <h3 class="project-title">Centralized BRD Management &amp; LLM Solution Review Platform</h3>
+              <p class="project-desc">
+                Built for Customer Care Management teams at Telkomsel Smart Office to replace fragmented Word files stored on local laptops. Combines a 5-step BRD generator wizard, 3-stage governance workflow with RBAC across Assisted and Non-Assisted channels, interactive Gemini and Claude document chat, Figma mockup review, and Recharts portfolio dashboards.
+              </p>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-open-case="brd-platform">Inspect architecture</button>
+              </div>
+            </div>
+            <div class="flagship-spec">
+              <dl class="spec-list">
+                <div>
+                  <dt>Organization</dt>
+                  <dd>Telkomsel Smart Office (via PT Infomedia Nusantara)</dd>
+                </div>
+                <div>
+                  <dt>Core Stack</dt>
+                  <dd>Next.js, React, Bun, ElysiaJS, Prisma ORM, PostgreSQL, Gemini API, Claude API, Recharts</dd>
+                </div>
+                <div>
+                  <dt>Key Scope</dt>
+                  <dd>41 REST API endpoints (Swagger/Scalar), 5-role RBAC, audit trail, Word/PDF export</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="project-card" data-categories="enterprise data-qa" data-keywords="python flask postgresql docker pytest sql csv excel compliance rbac analytics telkomsel infomedia qa uat">
+            <div class="project-topline">
+              <span class="mono-label">02 / Enterprise Web &amp; QA</span>
+              <span class="access-tag">Internal / NDA</span>
+            </div>
+            <h3 class="project-title">Operational Compliance &amp; Analytics Web Platform</h3>
+            <p class="project-desc">
+              Full-stack Python and Flask enterprise web application deployed with Docker and PostgreSQL. Supports national outlet profiles, 117-criteria weighted compliance checklists, bulk CSV/Excel import and export pipelines, maker-checker BAST reconciliation approvals, RBAC user management, and automated pytest verification.
+            </p>
+            <p class="stack-line mono-label">Python, Flask, PostgreSQL, Docker, Pytest, SQL</p>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-case="compliance-platform">Inspect architecture</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-categories="enterprise" data-keywords="nextjs react bun elysiajs postgresql prisma cloudflare firebase recaptcha kcic whoosh ticketing">
+            <div class="project-topline">
+              <span class="mono-label">03 / Production Rail System</span>
+              <span class="access-tag">Internal / NDA</span>
+            </div>
+            <h3 class="project-title">Frequent Woosh Card (FWC) Platform</h3>
+            <p class="project-desc">
+              Internal membership, ticketing, and discount voucher platform deployed in production across all 4 Whoosh High-Speed Rail stations. Automated workflows across Finance, Marketing, Customer Care, and Sales, cutting approximately 80% of manual handling.
+            </p>
+            <p class="stack-line mono-label">Next.js, Bun, ElysiaJS, Prisma, PostgreSQL, Cloudflare</p>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-case="fwc">Inspect architecture</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-categories="enterprise data-qa" data-keywords="microservices docker nextjs nodejs postgresql kpi kcic analytics reporting">
+            <div class="project-topline">
+              <span class="mono-label">04 / Enterprise Scale</span>
+              <span class="access-tag">Internal / NDA</span>
+            </div>
+            <h3 class="project-title">KCIC KPI Management System</h3>
+            <p class="project-desc">
+              Company-wide performance tracking and departmental reporting platform built with Microservices architecture and Docker to serve more than 2,000 employees across KCIC divisions.
+            </p>
+            <p class="stack-line mono-label">Microservices, Docker, Next.js, Node.js, PostgreSQL</p>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-case="kpi-system">Inspect architecture</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-categories="mobile" data-keywords="flutter dart firebase rest api facial recognition cctv kawa djki copyright mobile">
+            <div class="project-topline">
+              <span class="mono-label">05 / Copyrighted Mobile App</span>
+              <span class="access-tag">DJKI Registered</span>
+            </div>
+            <h3 class="project-title">KAWA Student Code of Conduct App</h3>
+            <p class="project-desc">
+              Flutter mobile reporting system integrating CCTV facial recognition with Pamulang University's Student Activity Credit (KAM) API. Secured IDR 150,000,000 in incubation funding and official DJKI computer program copyright registration.
+            </p>
+            <p class="stack-line mono-label">Flutter, Dart, REST APIs, Firebase, Facial Recognition</p>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-case="kawa">Inspect architecture</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-categories="mobile" data-keywords="kotlin android retrofit tensorflow ml google cloud bangkit pangankita mobile">
+            <div class="project-topline">
+              <span class="mono-label">06 / Bangkit Capstone</span>
+              <span class="access-tag access-public">Public Repo</span>
+            </div>
+            <h3 class="project-title">PanganKita Direct Agricultural Platform</h3>
+            <p class="project-desc">
+              Android application built in Kotlin with a 7-person Bangkit Academy capstone team to connect Indonesian farmers directly to consumers, pairing an ML food classification model with a Google Cloud backend.
+            </p>
+            <p class="stack-line mono-label">Kotlin, Android SDK, TensorFlow Lite, Google Cloud</p>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-case="pangankita">Inspect architecture</button>
+              <a href="https://github.com/pangan-kita" target="_blank" rel="noopener noreferrer" class="text-link">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ====== ACHIEVEMENTS SECTION ====== -->
-    <section class="achievements" id="achievements">
-        <div class="section-container">
-            <h2 class="section-title-center">Key Accomplishments</h2>
-            <div class="portfolio-underline"></div>
-            <p class="section-subtitle">Recognition and certifications from industry-leading programs.</p>
-            
-            <div class="achievement-grid">
-                <!-- Achievement 1 -->
-                <div class="achievement-card" data-aos="fade-up">
-                    <div class="achievement-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <div class="achievement-body">
-                        <div class="achievement-header">
-                            <h3 class="achievement-title">2nd Winner - SAGA Goes to Campus</h3>
-                            <span class="achievement-date">2024</span>
-                        </div>
-                        <p class="achievement-desc">Awarded for "Business Plan Impact" in the SAGA competition, demonstrating innovative thinking and strategic planning.</p>
-                        <div class="achievement-tags">
-                            <span>Business Plan</span>
-                            <span>Innovation</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Achievement 2 -->
-                <div class="achievement-card" data-aos="fade-up">
-                    <div class="achievement-icon gold">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <div class="achievement-body">
-                        <div class="achievement-header">
-                            <h3 class="achievement-title">JuaraGCP Season 11 - Tier 2</h3>
-                            <span class="achievement-date">2024</span>
-                        </div>
-                        <p class="achievement-desc">Successfully completed Tier 2 (Highest Achievement Tier) in Google Cloud's Season 11 program, mastering Machine Learning and Cloud Architecture.</p>
-                        <div class="achievement-tags">
-                            <span>Google Cloud</span>
-                            <span>Highest Tier</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">03 / Capabilities</span>
+          <h2 class="section-title">Technical Stack &amp; Practice</h2>
         </div>
+
+        <div class="matrix">
+          <div class="matrix-row">
+            <h3 class="matrix-cat">Full-Stack Web &amp; APIs</h3>
+            <p class="matrix-desc">Production web interfaces, server-side rendering, typed REST APIs, OpenAPI/Swagger documentation, and RBAC governance.</p>
+            <p class="matrix-tools mono-label">Next.js, React, TypeScript, Vue, Nuxt, Tailwind CSS, Bun, ElysiaJS, Node.js, Python, Flask, PHP</p>
+          </div>
+          <div class="matrix-row">
+            <h3 class="matrix-cat">Mobile Engineering</h3>
+            <p class="matrix-desc">Cross-platform and native Android applications covering state management, camera/biometric capture, REST clients, and device testing.</p>
+            <p class="matrix-tools mono-label">Flutter, Dart, Kotlin, React Native, Android SDK, Retrofit, Firebase</p>
+          </div>
+          <div class="matrix-row">
+            <h3 class="matrix-cat">Data, SQL &amp; LLM Integration</h3>
+            <p class="matrix-desc">Schema design, complex SQL data extraction and reconciliation, analytical dashboards, and practical LLM workflow integration.</p>
+            <p class="matrix-tools mono-label">PostgreSQL, MySQL, Prisma ORM, SQL, Recharts, Gemini API, Claude API, Prompt Engineering</p>
+          </div>
+          <div class="matrix-row">
+            <h3 class="matrix-cat">QA, Analysis &amp; Delivery</h3>
+            <p class="matrix-desc">Multi-role UAT execution, regression verification, automated test suites, BRD authoring, system flowcharts, and containerized deployment.</p>
+            <p class="matrix-tools mono-label">Pytest, QA/UAT Testing, BRD Authoring, System Flowcharts, Docker, Microservices, Cloudflare, Git, Jira</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ====== PORTFOLIO SECTION ====== -->
-    <section class="portfolio" id="portfolio">
-        <div class="section-container">
-            <h2 class="section-title-center">Some Things I've Built</h2>
-            <div class="portfolio-underline"></div>
-            <p class="section-subtitle">Featured projects from professional work and personal exploration.</p>
-            <div class="portfolio-grid">
-                <!-- Project 1: Kredit Aktivitas Mahasiswa -->
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-card-header">
-                        <div class="project-icon-wrap teal">
-                            <i class="fas fa-bullhorn"></i>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-nda-badge"><i class="fas fa-lock"></i> NDA</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Kredit Aktivitas Mahasiswa</h3>
-                    <p class="project-desc">A joint campus project supervised by department heads, with a valuation exceeding <b>100M+ IDR</b>. Features <b>Machine Learning</b> behavioral tracking.</p>
-                    <div class="project-card-footer">
-                        <div class="project-tags">
-                            <span>Flutter</span>
-                            <span>ML</span>
-                            <span>REST API</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: Pangan Kita -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card-header">
-                        <div class="project-icon-wrap orange">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/pangan-kita" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://github.com/pangan-kita" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Pangan Kita</h3>
-                    <p class="project-desc">A platform empowering farmers by enabling direct consumer sales. Streamlines supply chain processes to eliminate middlemen and enhance price transparency.</p>
-                    <div class="project-card-footer">
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Kotlin</span>
-                            <span>ML</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3: Frequent Whoosher Pass (KCIC) -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-card-header">
-                        <div class="project-icon-wrap teal">
-                            <i class="fas fa-train"></i>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-nda-badge"><i class="fas fa-lock"></i> NDA</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Frequent Whoosher Pass</h3>
-                    <p class="project-desc">Specialized enterprise ticketing system for Whoosh High-Speed Rail, automating complex business workflows across Finance, Sales, HR, and Customer Care.</p>
-                    <div class="project-card-footer">
-                        <div class="project-tags">
-                            <span>Next.js</span>
-                            <span>Prisma</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: GitHub User App -->
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-card-header">
-                        <div class="project-icon-wrap orange">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AdityaIza/bangkit-bfaa" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://github.com/AdityaIza/bangkit-bfaa" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">GitHub User Explorer</h3>
-                    <p class="project-desc">A feature-rich Android app for searching and exploring GitHub users. Built with <b>Kotlin</b> and utilizing the GitHub REST API with favorites feature.</p>
-                    <div class="project-card-footer">
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Kotlin</span>
-                            <span>Retrofit</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5: Dota 2 Wiki App -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card-header">
-                        <div class="project-icon-wrap teal">
-                            <i class="fas fa-gamepad"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/AdityaIza/bangkit-bmaaup" target="_blank" class="project-link-btn" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://github.com/AdityaIza/bangkit-bmaaup" target="_blank" class="project-link-btn" aria-label="External link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Dota 2 Hero Wiki</h3>
-                    <p class="project-desc">A personal project showcasing Android fundamentals through a Dota 2 Encyclopedia. Features <b>RecyclerView</b>, <b>Intents</b>, and custom detail views.</p>
-                    <div class="project-card-footer">
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Kotlin</span>
-                            <span>RecyclerView</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">04 / Credentials &amp; Recognition</span>
+          <h2 class="section-title">Certifications, Copyright &amp; Awards</h2>
         </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-item">
+            <span class="mono-label">Jun 2025 / National Competency</span>
+            <h3>BNSP Sertifikasi Kompetensi Pemrogram</h3>
+            <p>Issued by Badan Nasional Sertifikasi Profesi (LSP Universitas Pamulang, No. 03038/SKK/LSP-UNPAM/2025, valid 2 years). Verified across 8 units covering structured programming, clean code, database access, documentation, and unit testing.</p>
+          </article>
+
+          <article class="highlight-item">
+            <span class="mono-label">2025 / Intellectual Property</span>
+            <h3>DJKI Registered Software Copyright (KAWA)</h3>
+            <p>Officially listed as co-creator of the KAWA Student Activity Credit mobile application registered with Indonesia's Directorate General of Intellectual Property (DJKI).</p>
+          </article>
+
+          <article class="highlight-item">
+            <span class="mono-label">Jan - Mar 2025 / Cloud Recognition</span>
+            <h3>JuaraGCP Season 11, Tier 2 Achiever</h3>
+            <p>Completed hands-on Google Cloud Skills Boost labs across cloud infrastructure, machine learning deployment, and cloud security at the highest achievement tier.</p>
+            <a href="https://www.cloudskillsboost.google/public_profiles/9c6ec1c6-ed40-49b5-b8c2-abae91031ea1" target="_blank" rel="noopener noreferrer" class="text-link">View public cloud profile</a>
+          </article>
+
+          <article class="highlight-item">
+            <span class="mono-label">2024 / Inter-University Award</span>
+            <h3>2nd Place Winner, SAGA Goes to Campus</h3>
+            <p>Awarded second place for business plan impact presentation competing against student teams from multiple universities.</p>
+          </article>
+        </div>
+
+        <div class="cert-archive">
+          <div class="cert-archive-head">
+            <div>
+              <h3 class="subsection-title">Verified Dicoding Specializations (11 Certificates)</h3>
+              <p class="subsection-desc">Completed February through June 2024 during the Bangkit Academy Android track. Each credential links directly to Dicoding verification.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-certs" aria-expanded="false" aria-controls="cert-extra-list">Show all 11 certificates</button>
+          </div>
+
+          <ul class="cert-list">
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Android Intermediate</span>
+                <span class="cert-meta mono-label">Jun 2024 · ID: 2VX3RK5L3ZYQ</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-android-intermediate.png" data-cert-title="Belajar Pengembangan Aplikasi Android Intermediate" data-cert-id="2VX3RK5L3ZYQ" data-cert-url="https://www.dicoding.com/certificates/2VX3RK5L3ZYQ">Preview</button>
+                <a href="https://www.dicoding.com/certificates/2VX3RK5L3ZYQ" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Machine Learning for Android</span>
+                <span class="cert-meta mono-label">Apr 2024 · ID: 1OP8W649VXQK</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-ml-android.png" data-cert-title="Belajar Penerapan Machine Learning untuk Android" data-cert-id="1OP8W649VXQK" data-cert-url="https://www.dicoding.com/certificates/1OP8W649VXQK">Preview</button>
+                <a href="https://www.dicoding.com/certificates/1OP8W649VXQK" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">SOLID Programming Principles</span>
+                <span class="cert-meta mono-label">Mar 2024 · ID: QLZ94J5EMP5D</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-solid.png" data-cert-title="Belajar Prinsip Pemrograman SOLID" data-cert-id="QLZ94J5EMP5D" data-cert-url="https://www.dicoding.com/certificates/QLZ94J5EMP5D">Preview</button>
+                <a href="https://www.dicoding.com/certificates/QLZ94J5EMP5D" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="cert-list cert-extra" id="cert-extra-list" hidden>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Belajar Dasar AI</span>
+                <span class="cert-meta mono-label">Apr 2024 · ID: 0LZ06O8E0Z65</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-ai-basics.png" data-cert-title="Belajar Dasar AI" data-cert-id="0LZ06O8E0Z65" data-cert-url="https://www.dicoding.com/certificates/0LZ06O8E0Z65">Preview</button>
+                <a href="https://www.dicoding.com/certificates/0LZ06O8E0Z65" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Android Fundamental</span>
+                <span class="cert-meta mono-label">Apr 2024 · ID: 4EXGKWDDQZRL</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-android-fundamental.png" data-cert-title="Belajar Fundamental Aplikasi Android" data-cert-id="4EXGKWDDQZRL" data-cert-url="https://www.dicoding.com/certificates/4EXGKWDDQZRL">Preview</button>
+                <a href="https://www.dicoding.com/certificates/4EXGKWDDQZRL" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Android for Beginners</span>
+                <span class="cert-meta mono-label">Mar 2024 · ID: 2VX3O9YQ3ZYQ</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-android-beginner.png" data-cert-title="Belajar Membuat Aplikasi Android untuk Pemula" data-cert-id="2VX3O9YQ3ZYQ" data-cert-url="https://www.dicoding.com/certificates/2VX3O9YQ3ZYQ">Preview</button>
+                <a href="https://www.dicoding.com/certificates/2VX3O9YQ3ZYQ" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Kotlin Programming</span>
+                <span class="cert-meta mono-label">Feb 2024 · ID: 98XW2JEQJPM3</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-kotlin.png" data-cert-title="Memulai Pemrograman dengan Kotlin" data-cert-id="98XW2JEQJPM3" data-cert-url="https://www.dicoding.com/certificates/98XW2JEQJPM3">Preview</button>
+                <a href="https://www.dicoding.com/certificates/98XW2JEQJPM3" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Java Programming</span>
+                <span class="cert-meta mono-label">Feb 2024 · ID: EYX4086RWPDL</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-java.png" data-cert-title="Memulai Pemrograman Dengan Java" data-cert-id="EYX4086RWPDL" data-cert-url="https://www.dicoding.com/certificates/EYX4086RWPDL">Preview</button>
+                <a href="https://www.dicoding.com/certificates/EYX4086RWPDL" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Git &amp; GitHub Basics</span>
+                <span class="cert-meta mono-label">Feb 2024 · ID: GRX5Q01O3Z0M</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-git.png" data-cert-title="Belajar Dasar Git dengan GitHub" data-cert-id="GRX5Q01O3Z0M" data-cert-url="https://www.dicoding.com/certificates/GRX5Q01O3Z0M">Preview</button>
+                <a href="https://www.dicoding.com/certificates/GRX5Q01O3Z0M" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Programming Logic 101</span>
+                <span class="cert-meta mono-label">Feb 2024 · ID: 6RPNV7LMRZ2M</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-logic.png" data-cert-title="Pengenalan ke Logika Pemrograman (Programming Logic 101)" data-cert-id="6RPNV7LMRZ2M" data-cert-url="https://www.dicoding.com/certificates/6RPNV7LMRZ2M">Preview</button>
+                <a href="https://www.dicoding.com/certificates/6RPNV7LMRZ2M" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div class="cert-info">
+                <span class="cert-name">Software Developer Foundations</span>
+                <span class="cert-meta mono-label">Feb 2024 · ID: NVP77NK94PR0</span>
+              </div>
+              <div class="cert-actions">
+                <button type="button" class="cert-action-btn" data-cert-img="cert-software-dev.png" data-cert-title="Memulai Dasar Pemrograman untuk Menjadi Pengembang Software" data-cert-id="NVP77NK94PR0" data-cert-url="https://www.dicoding.com/certificates/NVP77NK94PR0">Preview</button>
+                <a href="https://www.dicoding.com/certificates/NVP77NK94PR0" target="_blank" rel="noopener noreferrer" class="cert-action-link">Verify</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- ====== CERTIFICATIONS SECTION ====== -->
-    <section class="certifications">
-        <div class="section-container">
-            <h2 class="section-title-center">Certifications</h2>
-            <div class="portfolio-underline"></div>
-            <p class="section-subtitle">Continuous learning and professional development.</p>
-            <div class="cert-grid">
-                <!-- Cert 1: Android Intermediate -->
-                <div class="cert-card" data-aos="fade-up">
-                    <div class="cert-image">
-                        <img src="cert-android-intermediate.png" alt="Android Intermediate Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Android Intermediate</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 2VX3RK5L3ZYQ</span>
-                        </div>
-                        <p class="cert-desc">Advanced Android development: Multimedia, Localization, Maps, and Custom Views.</p>
-                        <div class="cert-actions">
-                            <a href="cert-android-intermediate.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/2VX3RK5L3ZYQ" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 2: Machine Learning for Android -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="cert-image">
-                        <img src="cert-ml-android.png" alt="ML for Android Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">ML for Android</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 1OP8W649VXQK</span>
-                        </div>
-                        <p class="cert-desc">Implementing ML Kit and TensorFlow Lite models in Android applications.</p>
-                        <div class="cert-actions">
-                            <a href="cert-ml-android.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/1OP8W649VXQK" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 3: Dasar AI -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="cert-image">
-                        <img src="cert-ai-basics.png" alt="AI Basics Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Belajar Dasar AI</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 0LZ06O8E0Z65</span>
-                        </div>
-                        <p class="cert-desc">Introduction to Artificial Intelligence, Machine Learning and Deep Learning concepts.</p>
-                        <div class="cert-actions">
-                            <a href="cert-ai-basics.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/0LZ06O8E0Z65" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 4: Android Fundamental -->
-                <div class="cert-card" data-aos="fade-up">
-                    <div class="cert-image">
-                        <img src="cert-android-fundamental.png" alt="Android Fundamental Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Android Fundamental</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 4EXGKWDDQZRL</span>
-                        </div>
-                        <p class="cert-desc">Core Android: Fragments, Networking, Database, and Background Tasks.</p>
-                        <div class="cert-actions">
-                            <a href="cert-android-fundamental.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/4EXGKWDDQZRL" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 5: SOLID Principles -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="cert-image">
-                        <img src="cert-solid.png" alt="SOLID Principles Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">SOLID Programming</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: QLZ94J5EMP5D</span>
-                        </div>
-                        <p class="cert-desc">Principles of object-oriented design and clean architecture practices.</p>
-                        <div class="cert-actions">
-                            <a href="cert-solid.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/QLZ94J5EMP5D" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 6: Android Beginner -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="cert-image">
-                        <img src="cert-android-beginner.png" alt="Android Beginner Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Android Beginner</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 2VX3O9YQ3ZYQ</span>
-                        </div>
-                        <p class="cert-desc">Introduction to Android development with Kotlin and simple app layouts.</p>
-                        <div class="cert-actions">
-                            <a href="cert-android-beginner.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/2VX3O9YQ3ZYQ" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 7: Kotlin Basics -->
-                <div class="cert-card" data-aos="fade-up">
-                    <div class="cert-image">
-                        <img src="cert-kotlin.png" alt="Kotlin Basics Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Kotlin Programming</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 98XW2JEQJPM3</span>
-                        </div>
-                        <p class="cert-desc">Mastering Kotlin language fundamentals and object-oriented features.</p>
-                        <div class="cert-actions">
-                            <a href="cert-kotlin.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/98XW2JEQJPM3" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 8: Java Basics -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="cert-image">
-                        <img src="cert-java.png" alt="Java Basics Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Java Programming</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: EYX4086RWPDL</span>
-                        </div>
-                        <p class="cert-desc">Fundamentals of Java programming language and OOP concepts.</p>
-                        <div class="cert-actions">
-                            <a href="cert-java.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/EYX4086RWPDL" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 9: Git/GitHub Basics -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="cert-image">
-                        <img src="cert-git.png" alt="Git & GitHub Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Git & GitHub</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: GRX5Q01O3Z0M</span>
-                        </div>
-                        <p class="cert-desc">Version control using Git and collaborative workflows with GitHub.</p>
-                        <div class="cert-actions">
-                            <a href="cert-git.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/GRX5Q01O3Z0M" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 10: Programming Logic -->
-                <div class="cert-card" data-aos="fade-up">
-                    <div class="cert-image">
-                        <img src="cert-logic.png" alt="Programming Logic Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Programming Logic</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: 6RPNV7LMRZ2M</span>
-                        </div>
-                        <p class="cert-desc">Computational thinking, flowchart analysis, and problem-solving logic.</p>
-                        <div class="cert-actions">
-                            <a href="cert-logic.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/6RPNV7LMRZ2M" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cert 11: Software Dev Basics -->
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="cert-image">
-                        <img src="cert-software-dev.png" alt="Software Dev Path Certificate">
-                        <span class="cert-badge">2024</span>
-                    </div>
-                    <div class="cert-info">
-                        <h4 class="cert-title">Software Dev Path</h4>
-                        <div class="cert-issuer">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Credential ID: NVP77NK94PR0</span>
-                        </div>
-                        <p class="cert-desc">Introduction to professional software developer career path and lifecycle.</p>
-                        <div class="cert-actions">
-                            <a href="cert-software-dev.png" target="_blank" class="cert-btn"><i class="fas fa-file-image"></i> View</a>
-                            <a href="https://www.dicoding.com/certificates/NVP77NK94PR0" target="_blank" class="cert-btn"><i class="fas fa-external-link-alt"></i> Verify</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">05 / Writing &amp; Reading</span>
+          <h2 class="section-title">Articles &amp; Engineering Notes</h2>
         </div>
+
+        <ul class="reading-list">
+          <li class="reading-row">
+            <span class="reading-date mono-label">Mar 2024</span>
+            <div class="reading-main">
+              <a href="https://www.linkedin.com/pulse/5-ways-adaptability-aditya-iza-nurrahman-plagc/?trackingId=Q9rEpPFB9u%2BKW60HMcf2Iw%3D%3D" target="_blank" rel="noopener noreferrer" class="reading-title">5 Ways Adaptability Can Boost Your Career in Tech</a>
+              <span class="reading-meta">Written by Aditya Iza · LinkedIn Pulse</span>
+            </div>
+          </li>
+          <li class="reading-row">
+            <span class="reading-date mono-label">Nov 2023</span>
+            <div class="reading-main">
+              <a href="https://medium.com/@ishafajar11/global-software-engineering-insight-jakarta-to-japan-27a4590f8e44" target="_blank" rel="noopener noreferrer" class="reading-title">Global Software Engineering Insight: Jakarta to Japan</a>
+              <span class="reading-meta">Recommended reading by Isha Fajar · Medium</span>
+            </div>
+          </li>
+          <li class="reading-row">
+            <span class="reading-date mono-label">Oct 2023</span>
+            <div class="reading-main">
+              <a href="https://medium.com/@ishafajar11/apa-itu-agile-dan-scrum-dalam-dunia-startup-9c57ce2efcb3" target="_blank" rel="noopener noreferrer" class="reading-title">Apa Itu Agile dan Scrum Dalam Dunia Startup?</a>
+              <span class="reading-meta">Recommended reading by Isha Fajar · Medium</span>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
+  </main>
 
-    <!-- ====== BLOG SECTION ====== -->
-    <section class="blog" id="blog">
-        <div class="section-container">
-            <h2 class="section-title-center">Latest Articles</h2>
-            <div class="portfolio-underline"></div>
-            <p class="section-subtitle">Thoughts, tutorials, and insights on development.</p>
-            <div class="blog-grid">
-                <div class="blog-card" data-aos="fade-up">
-                    <div class="blog-image">
-                        <img src="adapt.png" alt="Adaptability in Tech" class="blog-img-fixed">
-                        <span class="blog-tag">Career</span>
-                    </div>
-                    <div class="blog-meta">
-                        <span><i class="far fa-calendar"></i> Mar 10, 2024</span>
-                        <span><i class="far fa-user"></i> Aditya Iza</span>
-                    </div>
-                    <h4 class="blog-title">5 Ways Adaptability Can Boost Your Career in Tech</h4>
-                    <a href="https://www.linkedin.com/pulse/5-ways-adaptability-aditya-iza-nurrahman-plagc/?trackingId=Q9rEpPFB9u%2BKW60HMcf2Iw%3D%3D" target="_blank" class="blog-link">Read on LinkedIn <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="blog-card" data-aos="fade-up">
-                    <div class="blog-image">
-                        <img src="jp.png" alt="Jakarta to Japan" class="blog-img-fixed">
-                        <span class="blog-tag tips">Global</span>
-                    </div>
-                    <div class="blog-meta">
-                        <span><i class="far fa-calendar"></i> Nov 23, 2023</span>
-                        <span><i class="far fa-user"></i> Isha Fajar</span>
-                    </div>
-                    <h4 class="blog-title">Global Software Engineering Insight: Jakarta to Japan</h4>
-                    <a href="https://medium.com/@ishafajar11/global-software-engineering-insight-jakarta-to-japan-27a4590f8e44" target="_blank" class="blog-link">Read on Medium <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="blog-card" data-aos="fade-up">
-                    <div class="blog-image">
-                        <img src="agile.png" alt="Agile and Scrum" class="blog-img-fixed">
-                        <span class="blog-tag">Management</span>
-                    </div>
-                    <div class="blog-meta">
-                        <span><i class="far fa-calendar"></i> Oct 15, 2023</span>
-                        <span><i class="far fa-user"></i> Isha Fajar</span>
-                    </div>
-                    <h4 class="blog-title">Apa Itu Agile dan Scrum Dalam Dunia Startup?</h4>
-                    <a href="https://medium.com/@ishafajar11/apa-itu-agile-dan-scrum-dalam-dunia-startup-9c57ce2efcb3" target="_blank" class="blog-link">Read on Medium <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-primary">
+        <span class="mono-label">06 / Contact</span>
+        <h2 class="footer-title">Get in touch for engineering roles or technical collaboration.</h2>
+        <p class="footer-desc">
+          Based in Jakarta, Indonesia. Reach out directly by email for software engineering roles, full-stack web or mobile builds, or internal systems work.
+        </p>
+        <div class="footer-actions">
+          <a href="mailto:adityaiza56@gmail.com" class="btn btn-primary">Email adityaiza56@gmail.com</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy email</button>
+          <a href="CV_Aditya%20Iza%20Nurrahman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download CV (PDF)</a>
         </div>
-    </section>
+        <p class="copy-feedback mono-label" id="copy-feedback" aria-live="polite"></p>
+      </div>
 
-    <!-- ====== FOOTER ====== -->
-    <footer class="footer">
-        <div class="section-container">
-            <div class="footer-grid">
-                <div class="footer-cta">
-                    <h2 class="footer-title">Let's build something <span class="highlight">amazing</span> together.</h2>
-                    <p class="footer-desc">Have a project in mind or just want to say hi? I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
-                    <div class="footer-buttons">
-                        <a href="mailto:adityaiza56@gmail.com" class="btn-primary">Start a Project <i class="fas fa-arrow-up-right-from-square"></i></a>
-                        <a href="https://github.com/AdityaIza" target="_blank" class="btn-outline"><i class="fab fa-github"></i> Support Me</a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-col">
-                        <h4>SITEMAP</h4>
-                        <a href="#home">Home</a>
-                        <a href="#about">About</a>
-                        <a href="#experience">Experience</a>
-                        <a href="#portfolio">Portfolio</a>
-                        <a href="#blog">Blog</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>SOCIALS</h4>
-                        <a href="https://www.instagram.com/adityaizaa" target="_blank">Instagram</a>
-                        <a href="https://www.linkedin.com/in/adityaiza" target="_blank">LinkedIn</a>
-                        <a href="https://github.com/AdityaIza" target="_blank">GitHub</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>CONTACT</h4>
-                        <a href="mailto:adityaiza56@gmail.com">adityaiza56@gmail.com</a>
-                        <span class="footer-location">Jakarta, Indonesia</span>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-bottom-logo">
-                    <span class="logo-icon">&lt;/&gt;</span>
-                    <span>Aditya Iza</span>
-                </div>
-                <p>&copy; 2026 Aditya Iza Nurrahman. All rights reserved.</p>
-            </div>
+      <div class="footer-secondary">
+        <div class="footer-group">
+          <h3 class="footer-col-title mono-label">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#writing">Writing</a></li>
+          </ul>
         </div>
-    </footer>
+        <div class="footer-group">
+          <h3 class="footer-col-title mono-label">Profiles</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/adityaiza" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/AdityaIza" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.cloudskillsboost.google/public_profiles/9c6ec1c6-ed40-49b5-b8c2-abae91031ea1" target="_blank" rel="noopener noreferrer">Google Cloud Skills Boost</a></li>
+            <li><a href="https://www.instagram.com/adityaizaa" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
-    <script src="script.js"></script>
+    <div class="container footer-bottom">
+      <p class="mono-label">Aditya Iza Nurrahman · Software Engineer</p>
+      <p class="mono-label">Updated December 2026</p>
+    </div>
+  </footer>
+
+  <dialog class="modal-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label" id="case-dialog-org"></p>
+          <h2 class="modal-title" id="case-dialog-title"></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close project details">Close</button>
+      </div>
+      <div class="modal-body" id="case-dialog-body"></div>
+      <div class="modal-foot" id="case-dialog-foot"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog modal-dialog-wide" id="cert-dialog" aria-labelledby="cert-dialog-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label" id="cert-dialog-id"></p>
+          <h2 class="modal-title" id="cert-dialog-title"></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close certificate preview">Close</button>
+      </div>
+      <div class="modal-body">
+        <p class="cert-loading mono-label" id="cert-loading">Loading certificate image...</p>
+        <p class="cert-error" id="cert-error" hidden>Could not load the preview image. Use the official Dicoding verification link below.</p>
+        <img src="" alt="" id="cert-dialog-img" class="cert-preview-img" hidden>
+      </div>
+      <div class="modal-foot">
+        <a href="#" target="_blank" rel="noopener noreferrer" id="cert-dialog-verify" class="btn btn-primary btn-sm">Verify on Dicoding</a>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
