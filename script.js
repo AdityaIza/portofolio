@@ -4,11 +4,11 @@
   var CASE_STUDIES = {
     'brd-platform': {
       org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
-      title: 'Centralized BRD Management & LLM Review Platform',
+      title: 'Centralized BRD Management & LLM Solution Review Platform',
       problem: 'Customer Care Management teams previously maintained 50+ Business Requirement Documents as scattered Word files on individual laptops, creating version drift, manual review bottlenecks, and no shared search across initiatives.',
       architecture: 'Built as a full-stack Next.js and React web application backed by Bun, ElysiaJS, Prisma ORM, and PostgreSQL, exposing 41 OpenAPI/Swagger REST endpoints with per-user chat isolation for Gemini and Claude API calls.',
       deliverables: [
-        'Five-step BRD generator wizard eliminating 100% of fragmented local Word-file storage with automated Word (.docx) and PDF export.',
+        'Five-step BRD generator wizard replacing scattered local Word files with automated Word (.docx) and PDF export.',
         'Five-role RBAC governance with 10-stage Kanban portfolio tracking, structured revision loops, and full audit trails.',
         'Interactive LLM document Q&A, UI prototype review, and Recharts operational dashboards adopted department-wide.'
       ],
@@ -17,12 +17,12 @@
     'compliance-platform': {
       org: 'Telkomsel Smart Office (via PT Infomedia Nusantara)',
       title: 'National GraPARI Operational & Compliance Platform',
-      problem: 'Nationwide operations across 480+ service centers in all 4 Indonesian regions required a reliable, self-hosted rebuild to manage outlet profiles, weighted compliance checklists, partner fee reporting, and reconciliation approvals without manual spreadsheet errors.',
-      architecture: 'Rebuilt end-to-end in Python and Flask (8 core operational modules, 60+ routes) backed by PostgreSQL and isolated Docker Compose deployment, guarded by 26 automated pytest unit and integration tests.',
+      problem: 'Nationwide operations across 480+ GraPARI outlets in all 4 Indonesian Areas (3,050+ employees, 680+ accounts, 76 partners) required a reliable, self-hosted rebuild to manage outlet profiles, weighted compliance checklists, partner fee reporting, and reconciliation approvals without manual spreadsheet errors.',
+      architecture: 'Rebuilt end-to-end in Python and Flask (8 core operational modules, 60 routes, 34 templates) backed by PostgreSQL and isolated Docker Compose deployment, guarded by 26 automated pytest unit and integration tests.',
       deliverables: [
-        '100% national coverage across all 4 operational regions and 480+ outlets with coordinate mapping, equipment tracking, and 110+ weighted operational compliance criteria.',
-        'Bulk CSV and Excel import/export pipelines with 100% regional metric reconciliation accuracy.',
-        'Maker-checker approval workflows, authenticated evidence downloads, RBAC user administration, and full 8-module live UAT verification (0 critical runtime/500 errors).'
+        'National outlet directory across all 4 operational Areas and 480+ GraPARI outlets with coordinate mapping, 35 equipment parameters, and 117 official weighted operational criteria.',
+        'Bulk CSV and Excel import/export pipelines covering operational plans, 60-criteria compliance audits, and quarterly fee summaries.',
+        'Maker-checker approval workflows, authenticated evidence downloads, RBAC user administration, and full 8-module live UAT verification (0 JS/500 errors, 12 prioritized defects documented).'
       ],
       accessLabel: 'Internal enterprise platform (source code and internal workflows under NDA).'
     },
