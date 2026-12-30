@@ -1,11 +1,11 @@
 # Design System: Aditya Iza Portfolio
 
 ## Design Read & Anti-Slop Dials
-Reading this as: Personal engineering portfolio and technical dossier for engineering managers, recruiters, and enterprise product teams, in a warm archival paper editorial monograph style with crisp architectural hairlines (intentionally Light-only per owner's brand preference), dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
+Reading this as: Personal engineering portfolio and technical dossier for engineering managers, recruiters, and enterprise product teams, in a warm archival paper editorial monograph style with crisp architectural hairlines and an opt-in Editorial Graphite dark theme, dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 - **ENERGY 2 (Balanced):** Confident editorial hierarchy with clear focal points; no loud neon gradients, floating blobs, or artificial urgency.
 - **RHYTHM 3 (Varied):** Every section uses a distinct layout driven by its content (asymmetric split hero, two-column chronological ledger, flagship + filterable case index, four-row technical specification matrix, 4-column credentials row + collapsible certificate archive, 3-column reading shelf, editorial photo essay + short field clips, two-column contact footer).
-- **MOTION 1 (Calm):** Purposeful state transitions on hover, focus, filter changes, and dialog open/close only. Zero infinite loops, zero scroll-fade wallpaper, zero typing gimmicks, zero mouse-tracking glow. Full `prefers-reduced-motion` support.
+- **MOTION 1 (Calm):** Purposeful state transitions on hover, focus, filter changes, theme switch, and dialog open/close only. Zero infinite loops, zero scroll-fade wallpaper, zero typing gimmicks, zero mouse-tracking glow. Full `prefers-reduced-motion` support.
 
 ## Identity Motif
 Architectural index numerals (`01 / Experience` through `07 / Contact`) paired with crisp `1px` full-width structural hairlines. This motif echoes engineering specifications and printed technical monographs, giving the portfolio a distinct identity that survives the brand swap test (R-20, R-30).
@@ -30,8 +30,22 @@ Reason: Avoids the generic AI default dark-tech cliché while maximizing long-fo
 | `--on-accent` | `#FFFFFF` | `5.92:1` on `--accent` (PASS) | Text on primary CTA button |
 | `--status-ok` | `#1E6B45` | `5.94:1` on `--bg` (PASS) | Verified credential & copy-success status (paired with text, never color-only) |
 
-### Theme Decision (R-21): Warm Archival Paper Only
-Reason: Owner explicitly chose a fixed Warm Archival Paper light editorial aesthetic over dark mode, maximizing long-form legibility and print-monograph identity for recruiters reviewing case studies, CV metrics, and daylight photography.
+### Dark Mode (Toggleable: Editorial Graphite + Warm Ivory)
+Reason: Satisfies R-21 & R-34 with an opt-in editorial dark theme that keeps the same brand warmth and signature burnt-terracotta CTA instead of stark pitch black and glaring white buttons. Always defaults to Warm Archival Paper on first visit.
+
+| Token | Hex | Contrast Verified (`contrast-check.py`) | Usage |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `#141619` | Base ground | Page canvas |
+| `--surface` | `#1C1F24` | Elevated sheet | Flagship case panel, modals, photo cards |
+| `--surface-subtle` | `#242830` | Recessed band | Hover surfaces, metadata tags |
+| `--ink` | `#F2EFE9` | `15.79:1` on `--bg`, `14.40:1` on `--surface` (PASS) | Warm ivory headings, primary copy |
+| `--ink-secondary` | `#C4C1BA` | `10.09:1` on `--bg`, `9.19:1` on `--surface` (PASS) | Descriptions, bullet points |
+| `--ink-muted` | `#9A9790` | `6.22:1` on `--bg`, `5.67:1` on `--surface`, `5.07:1` on `--surface-subtle` (PASS) | Dates, index numbers, captions |
+| `--border` | `#2E333D` | Crisp hairline divider | Structural rules |
+| `--border-strong` | `#7C8594` | `4.87:1` on `--bg` (PASS 3:1+ non-text) | Interactive boundaries |
+| `--accent` | `#E87A5A` | `6.36:1` on `--bg`, `5.79:1` on `--surface` (PASS) | Active nav rule, inline links, focus ring |
+| `--cta-bg` / `--cta-ink` | `#BD3D1E` / `#FFFFFF` | `5.45:1` (`6.90:1` hover `#A33317`) (PASS) | Signature burnt-terracotta primary CTA & active filter |
+| `--status-ok` | `#52C98A` | `8.70:1` on `--bg`, `7.93:1` on `--surface` (PASS) | Verified status paired with text |
 
 ## Typography (R-06)
 - **Display / Section Headings:** `Newsreader` (serif, optical size, 400/500/600). Reason: conveys editorial clarity, system specification rigor, and human authorship instead of generic tech sans defaults.
