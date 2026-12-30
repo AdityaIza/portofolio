@@ -75,35 +75,6 @@
     }
   };
 
-  var root = document.documentElement;
-  var themeToggle = document.getElementById('theme-toggle');
-  var themeLabel = document.getElementById('theme-toggle-label');
-
-  function syncThemeControl() {
-    var isDark = root.getAttribute('data-theme') === 'dark';
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-    }
-    if (themeLabel) {
-      themeLabel.textContent = isDark ? 'Light' : 'Dark';
-    }
-  }
-
-  syncThemeControl();
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('aditya-theme', next);
-      } catch (e) {
-        // Ignore storage errors in restricted browsing contexts.
-      }
-      syncThemeControl();
-    });
-  }
-
   var menuToggle = document.getElementById('menu-toggle');
   var mobileDrawer = document.getElementById('mobile-drawer');
   var drawerClose = document.getElementById('drawer-close');

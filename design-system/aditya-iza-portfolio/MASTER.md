@@ -1,11 +1,11 @@
 # Design System: Aditya Iza Portfolio
 
 ## Design Read & Anti-Slop Dials
-Reading this as: Personal engineering portfolio and technical dossier for engineering managers, recruiters, and enterprise product teams, in a warm editorial monograph style with crisp architectural hairlines and dual light/dark themes, dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
+Reading this as: Personal engineering portfolio and technical dossier for engineering managers, recruiters, and enterprise product teams, in a warm archival paper editorial monograph style with crisp architectural hairlines (intentionally Light-only per owner's brand preference), dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 - **ENERGY 2 (Balanced):** Confident editorial hierarchy with clear focal points; no loud neon gradients, floating blobs, or artificial urgency.
-- **RHYTHM 3 (Varied):** Every section uses a distinct layout driven by its content (asymmetric split hero, two-column chronological ledger, flagship + filterable case index, four-row technical specification matrix, split credentials + collapsible certificate archive, typographic reading list, editorial photo essay + short field clips, two-column contact footer).
-- **MOTION 1 (Calm):** Purposeful state transitions on hover, focus, filter changes, theme switch, and dialog open/close only. Zero infinite loops, zero scroll-fade wallpaper, zero typing gimmicks, zero mouse-tracking glow. Full `prefers-reduced-motion` support.
+- **RHYTHM 3 (Varied):** Every section uses a distinct layout driven by its content (asymmetric split hero, two-column chronological ledger, flagship + filterable case index, four-row technical specification matrix, 4-column credentials row + collapsible certificate archive, 3-column reading shelf, editorial photo essay + short field clips, two-column contact footer).
+- **MOTION 1 (Calm):** Purposeful state transitions on hover, focus, filter changes, and dialog open/close only. Zero infinite loops, zero scroll-fade wallpaper, zero typing gimmicks, zero mouse-tracking glow. Full `prefers-reduced-motion` support.
 
 ## Identity Motif
 Architectural index numerals (`01 / Experience` through `07 / Contact`) paired with crisp `1px` full-width structural hairlines. This motif echoes engineering specifications and printed technical monographs, giving the portfolio a distinct identity that survives the brand swap test (R-20, R-30).
@@ -30,22 +30,8 @@ Reason: Avoids the generic AI default dark-tech cliché while maximizing long-fo
 | `--on-accent` | `#FFFFFF` | `5.92:1` on `--accent` (PASS) | Text on primary CTA button |
 | `--status-ok` | `#1E6B45` | `5.94:1` on `--bg` (PASS) | Verified credential & copy-success status (paired with text, never color-only) |
 
-### Dark Mode (Toggleable: Midnight Obsidian Slate)
-Reason: Satisfies R-21 & R-34 with a crisp, non-muddy dark theme (ivory primary buttons + restrained terracotta editorial accent), opt-in via header toggle and persisted in `localStorage`.
-
-| Token | Hex | Contrast Verified (`contrast-check.py`) | Usage |
-| :--- | :--- | :--- | :--- |
-| `--bg` | `#0D0F12` | Base ground | Page canvas |
-| `--surface` | `#15181E` | Elevated sheet | Flagship case panel, modals, photo cards |
-| `--surface-subtle` | `#1D222B` | Recessed band | Filter bar, metadata tags |
-| `--ink` | `#F3F4F6` | `17.44:1` on `--bg` (PASS) | Headings, primary copy |
-| `--ink-secondary` | `#C2C8D1` | `11.40:1` on `--bg` (PASS) | Descriptions, bullet points |
-| `--ink-muted` | `#9AA3B0` | `7.53:1` on `--bg`, `6.98:1` on `--surface`, `6.26:1` on `--surface-subtle` (PASS) | Dates, index numbers, captions |
-| `--border` | `#262B35` | Hairline divider | Structural rules |
-| `--border-strong` | `#768091` | `4.81:1` on `--bg` (PASS 3:1+ non-text) | Interactive boundaries |
-| `--accent` | `#F27959` | `7.00:1` on `--bg`, `6.48:1` on `--surface` (PASS) | Active nav rule, inline links, focus ring |
-| `--cta-bg` / `--cta-ink` | `#F3F4F6` / `#0D0F12` | `17.44:1` (PASS) | High-contrast ivory primary CTA & active filter |
-| `--status-ok` | `#52C98A` | `9.21:1` on `--bg`, `8.53:1` on `--surface` (PASS) | Verified status paired with text |
+### Theme Decision (R-21): Warm Archival Paper Only
+Reason: Owner explicitly chose a fixed Warm Archival Paper light editorial aesthetic over dark mode, maximizing long-form legibility and print-monograph identity for recruiters reviewing case studies, CV metrics, and daylight photography.
 
 ## Typography (R-06)
 - **Display / Section Headings:** `Newsreader` (serif, optical size, 400/500/600). Reason: conveys editorial clarity, system specification rigor, and human authorship instead of generic tech sans defaults.
