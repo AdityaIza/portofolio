@@ -57,7 +57,9 @@ Reason: Satisfies R-21 & R-34 with a crisp, non-muddy dark theme (ivory primary 
 - **Glassmorphism:** `0` elements (solid surfaces preserve legibility and print-monograph character).
 - **Glow:** `0` elements (hierarchy comes from scale, hairline rules, and one burnt-vermilion accent).
 - **Shadow:** Used exclusively on modal dialogs (`0 20px 48px rgba(0,0,0,0.22)`) to communicate overlay elevation above the page plane; all in-flow surfaces sit flat on hairline borders.
-- **Responsive Breakpoints (content-driven, 3 states):**
+- **Responsive Breakpoints (content-driven, 5 states):**
   - Phone: `< 640px` (single column, labeled `Menu` drawer, `>= 44x44px` tap targets, tighter mobile spacing)
-  - Tablet / Small Laptop: `640px – 960px` (2-column grids where appropriate, compact header)
-  - Desktop: `> 960px` (asymmetric 7:5 hero, two-column experience ledger, flagship + 2-column project index, max-width `1120px`)
+  - Tablet / Small Laptop: `640px – 959px` (2-column grids where appropriate, horizontal hero dossier, compact header)
+  - Desktop: `960px – 1199px` (full top nav, asymmetric split hero with `4/3` portrait, two-column experience ledger, flagship + 2-column project index)
+  - Wide Desktop: `1200px – 1679px` (`max-width: 1840px` fluid container with `3.6vw` gutters so standard laptops and 1080p monitors have crisp minimal side margins, 4-column credentials row, 3-column reading shelf, wider photography & project cards)
+  - Large / Ultrawide Monitor: `>= 1680px` & `>= 1920px` (scales root type `106.25%` -> `112.5%` and caps `--max-width` at `2160px` so 24"–27"+ displays stay full and proportional)
